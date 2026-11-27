@@ -54,7 +54,7 @@ tables indicate that no assignments have been documented yet.
 
 | Task | Assignment | Main concepts | Status |
 |---|---|---|---|
-| — | No assignments documented yet | — | — |
+| [03](terraform/day-03/README.md) | Create an AWS VPC Using Terraform | VPC, IPv4 CIDR planning, Terraform resources and state | Verified |
 
 ### AI and Python Automation
 
@@ -76,9 +76,10 @@ Tools and concepts covered so far include:
 - OpenSSH server configuration and systemd service management.
 - Linux file permissions and `chmod`.
 - Secure remote administration over SSH.
+- Terraform workflow and Infrastructure as Code fundamentals.
+- AWS VPC provisioning and IPv4 CIDR planning.
 
-AWS, Terraform, Python, AI services and MLOps tooling are added as those tracks
-progress.
+Python, AI services and MLOps tooling are added as those tracks progress.
 
 ## Repository Structure
 

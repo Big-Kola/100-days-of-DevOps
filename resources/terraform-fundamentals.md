@@ -1,14 +1,49 @@
 # Terraform Fundamentals
 
-A cumulative reference of Terraform concepts used across assignments.
+A cumulative reference of Terraform concepts used across assignments. Detailed
+walkthroughs live in the individual assignment READMEs; this page keeps the
+reusable core concise.
 
 ## Providers
 
-_To be populated as assignments are completed._
+A provider is a plugin that lets Terraform manage a particular platform, such as
+AWS. Provider configuration typically declares the target platform, region and
+authentication method.
+
+- Terraform loads every `.tf` file in the same module directory as a single
+  configuration. Separate files do not need to be imported into one another.
+- Provider configuration belongs in a dedicated file such as `provider.tf`, while
+  resources belong in files such as `main.tf`.
+- `terraform init` downloads and initialises the required providers.
+- Credentials and unverified provider settings should not be published in a
+  repository.
+
+In the [Day 03 VPC assignment](../terraform/day-03/README.md), the existing
+provider was inspected and its region confirmed as `us-east-1`. The provider
+configuration itself is intentionally not reproduced.
 
 ## Resources and Arguments
 
-_To be populated as assignments are completed._
+A resource block declares infrastructure that Terraform manages:
+
+```hcl
+resource "aws_vpc" "nautilus-vpc" {
+  cidr_block = "10.0.0.0/16"
+
+  tags = {
+    Name = "nautilus-vpc"
+  }
+}
+```
+
+- The first label (`aws_vpc`) is the resource type.
+- The second label (`nautilus-vpc`) is the local resource identifier.
+- Arguments such as `cidr_block` describe the desired configuration.
+- The resource address is `aws_vpc.nautilus-vpc`, not the AWS-generated ID.
+- The AWS `Name` tag is independent of the Terraform local identifier.
+
+See the [Day 03 VPC assignment](../terraform/day-03/README.md) for the full
+example and verification.
 
 ## Variables, Locals and Outputs
 
@@ -16,16 +51,69 @@ _To be populated as assignments are completed._
 
 ## State Management
 
-_To be populated as assignments are completed._
+Terraform state maps resource addresses in the configuration to real
+infrastructure identities. The default local state file is `terraform.tfstate`.
+
+| Command | Purpose |
+|---|---|
+| `terraform state list` | Lists resource addresses tracked in state. |
+| `terraform state show <address>` | Shows detailed state for one resource. |
+| `terraform show` | Displays human-readable state or plan information. |
+
+State supports change detection, dependency management and avoidance of duplicate
+provisioning. It can contain sensitive values, so it should not be committed to
+Git or shared without protection.
+
+For collaborative work, use remote state storage with access controls and state
+locking. Never delete state without understanding the consequences.
+
+### Idempotency and Drift
+
+Idempotency means repeated applies converge on the same intended state rather than
+creating duplicate resources. Infrastructure drift is the difference between the
+desired state in configuration and the actual state in the cloud, often caused by
+manual changes. Terraform refreshes resource information and proposes corrections
+during planning.
 
 ## Terraform Workflow
 
-_To be populated as assignments are completed._
+| Command | Purpose |
+|---|---|
+| `terraform init` | Initialises the working directory and required providers. |
+| `terraform fmt` | Formats configuration files consistently. |
+| `terraform validate` | Checks syntax and internal consistency. |
+| `terraform plan` | Previews proposed changes. |
+| `terraform apply` | Executes the approved changes. |
+
+Review a plan before approval. A plan can propose creation, modification,
+replacement or deletion, for example:
+
+```text
+Plan: 2 to add, 1 to change, 1 to destroy.
+```
 
 ## Dependencies and Meta-arguments
 
-_To be populated as assignments are completed._
+Terraform can infer dependencies from references. In the following example, the
+subnet needs the VPC ID, so Terraform provisions the VPC first:
+
+```hcl
+resource "aws_subnet" "application" {
+  vpc_id     = aws_vpc.nautilus-vpc.id
+  cidr_block = "10.0.1.0/24"
+}
+```
+
+This is an implicit dependency. Explicit dependencies can be declared with
+`depends_on` when a relationship cannot be inferred from attribute references.
+
+Common meta-arguments include `count`, `for_each`, `provider`, `depends_on` and
+`lifecycle`. Terraform uses the resulting dependency graph to order operations.
 
 ## Modules
 
 _To be populated as assignments are completed._
+
+## Related Assignments
+
+- [Terraform Day 03 — Create an AWS VPC Using Terraform](../terraform/day-03/README.md)

@@ -7,7 +7,7 @@ state management and AWS provisioning.
 
 | Task | Assignment | Main concepts | Status |
 |---|---|---|---|
-| — | No assignments documented yet | — | — |
+| [03](day-03/README.md) | Create an AWS VPC Using Terraform | VPC, IPv4 CIDR planning, resources, state | Verified |
 
 ## Scope
 
@@ -25,4 +25,6 @@ Typical topics in this track include:
 
 Assignment directories contain the actual `.tf` files alongside the README where
 they are safe to publish. State files and variable files containing sensitive
-values are excluded by `.gitignore`. Return to the [main README](../README.md).
+values are excluded by `.gitignore`. Status reflects implementation and state
+verification; official platform assessment results are noted in each assignment
+where available. Return to the [main README](../README.md).
