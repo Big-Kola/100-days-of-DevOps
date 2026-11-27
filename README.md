@@ -1,0 +1,110 @@
+# 100 Days of DevOps — Engineering Portfolio
+
+This repository documents my hands-on DevOps engineering training through the
+KodeKloud Engineer platform, the 100 Days of DevOps challenge and additional
+learning tracks. It is both a professional portfolio and a personal technical
+revision resource.
+
+Each assignment is documented to explain what the task was, the business problem
+behind it, how I interpreted the requirements, how I implemented and verified the
+solution, and the engineering concepts I learned along the way.
+
+## Purpose
+
+- Record practical, reproducible engineering work.
+- Demonstrate understanding of the underlying concepts, not just command recall.
+- Build a truthful portfolio of hands-on training experience.
+- Provide a structured revision resource for interviews and future work.
+
+> All work documented here is hands-on training in simulated lab environments. It
+> is not professional employment or production infrastructure experience.
+
+## Learning Tracks
+
+| Track | Description | Index |
+|---|---|---|
+| Linux and System Administration | Users, permissions, services, SSH hardening, storage and networking. | [linux-devops/README.md](linux-devops/README.md) |
+| 100 Days of DevOps | The core daily challenge covering Linux, Git, containers, CI/CD, Kubernetes and more. | [linux-devops/README.md](linux-devops/README.md) |
+| Amazon Web Services | EC2, VPC, S3, IAM, RDS and related cloud services. | [aws/README.md](aws/README.md) |
+| Terraform and IaC | Providers, resources, variables, state and modules. | [terraform/README.md](terraform/README.md) |
+| Artificial Intelligence and Python Automation | Python scripting, APIs and AI-assisted automation. | [ai/README.md](ai/README.md) |
+| MLOps | Machine learning operations and deployment workflows. | [mlops/README.md](mlops/README.md) |
+
+## Progress
+
+The tables below are updated as assignments are documented and verified. Empty
+tables indicate that no assignments have been documented yet.
+
+### 100 Days of DevOps
+
+| Day | Assignment | Main concepts | Status |
+|---|---|---|---|
+| [01](linux-devops/day-01/README.md) | Linux User Setup with a Non-Interactive Shell | Service accounts, login shells | Implemented |
+| [02](linux-devops/day-02/README.md) | Temporary Linux User with Account Expiration | Account expiration, lifecycle | Verified |
+| [03](linux-devops/day-03/README.md) | Disable Direct Root SSH Login Across Multiple Servers | OpenSSH, access control | Implemented |
+| [04](linux-devops/day-04/README.md) | Bash Script Execution Permissions | chmod, least privilege | Verified |
+
+### AWS
+
+| Task | Assignment | Main concepts | Status |
+|---|---|---|---|
+| — | No assignments documented yet | — | — |
+
+### Terraform
+
+| Task | Assignment | Main concepts | Status |
+|---|---|---|---|
+| — | No assignments documented yet | — | — |
+
+### AI and Python Automation
+
+| Task | Assignment | Main concepts | Status |
+|---|---|---|---|
+| — | No assignments documented yet | — | — |
+
+### MLOps
+
+| Task | Assignment | Main concepts | Status |
+|---|---|---|---|
+| — | No assignments documented yet | — | — |
+
+## Technologies and Tools
+
+Tools and concepts covered so far include:
+
+- Linux user and account management (`useradd`, `chage`).
+- OpenSSH server configuration and systemd service management.
+- Linux file permissions and `chmod`.
+- Secure remote administration over SSH.
+
+AWS, Terraform, Python, AI services and MLOps tooling are added as those tracks
+progress.
+
+## Repository Structure
+
+```text
+100-days-of-DevOps/
+├── README.md
+├── .gitignore
+├── linux-devops/     # Linux, system administration and the 100 Days challenge
+├── aws/              # AWS console and CLI assignments
+├── terraform/        # Infrastructure as Code assignments
+├── ai/               # Python automation and AI assignments
+├── mlops/            # MLOps assignments
+└── resources/        # Cumulative technical reference notes
+```
+
+## Documentation Standard
+
+Every assignment README follows a consistent structure: business scenario, task
+requirements, task interpretation, implementation, command explanations, technical
+concepts, verification, key takeaways, skills acquired and a CV achievement.
+
+## Reference Material
+
+- [Linux Command Reference](resources/linux-command-reference.md)
+- [Linux Administration Fundamentals](resources/linux-administration-fundamentals.md)
+- [Networking Fundamentals](resources/networking-fundamentals.md)
+- [AWS Fundamentals](resources/aws-fundamentals.md)
+- [Terraform Fundamentals](resources/terraform-fundamentals.md)
+- [Python and AI Fundamentals](resources/python-and-ai-fundamentals.md)

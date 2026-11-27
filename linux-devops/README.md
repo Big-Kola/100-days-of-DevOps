@@ -1,0 +1,40 @@
+# Linux and System Administration
+
+This track covers Linux and system administration assignments from the 100 Days
+of DevOps challenge and related KodeKloud Engineer tasks.
+
+## Assignments
+
+| Day | Assignment | Main concepts | Status |
+|---|---|---|---|
+| [01](day-01/README.md) | Linux User Setup with a Non-Interactive Shell | Service accounts, login shells | Implemented |
+| [02](day-02/README.md) | Temporary Linux User with Account Expiration | Account expiration, lifecycle | Verified |
+| [03](day-03/README.md) | Disable Direct Root SSH Login Across Multiple Servers | OpenSSH, access control | Implemented |
+| [04](day-04/README.md) | Bash Script Execution Permissions | chmod, least privilege | Verified |
+
+Status meanings:
+
+- **Verified** — the configuration was confirmed by recorded terminal output.
+- **Implemented** — the implementation is documented, but complete independent
+  verification or the official assessment result was not available.
+
+## Scope
+
+Typical topics in this track include:
+
+- User and group management.
+- File ownership and permissions.
+- SSH access and hardening.
+- Systemd service management.
+- Storage, cron and process management.
+- Basic networking and troubleshooting.
+
+## Reference Material
+
+- [Linux Command Reference](../resources/linux-command-reference.md)
+- [Linux Administration Fundamentals](../resources/linux-administration-fundamentals.md)
+
+## Notes
+
+Each assignment lives in its own `day-NN/` directory with a `README.md` and any
+relevant scripts. Return to the [main README](../README.md) for the full portfolio.

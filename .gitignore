@@ -1,0 +1,41 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars
+*.auto.tfvars
+# Keep the dependency lock file tracked
+!.terraform.lock.hcl
+
+# Shell / editor / OS
+.bash_profile
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Logs and local artefacts
+*.log
