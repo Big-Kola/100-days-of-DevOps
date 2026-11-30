@@ -7,7 +7,7 @@ the AWS CLI or Terraform where applicable.
 
 | Task | Assignment | Main concepts | Status |
 |---|---|---|---|
-| — | No assignments documented yet | — | — |
+| [06](day-06/README.md) | EC2 Instance Provisioning | EC2, AMIs, key pairs, security groups, EBS | Implemented |
 
 ## Scope
 

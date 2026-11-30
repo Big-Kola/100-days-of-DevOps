@@ -45,6 +45,59 @@ resource "aws_vpc" "nautilus-vpc" {
 See the [Day 03 VPC assignment](../terraform/day-03/README.md) for the full
 example and verification.
 
+### Arguments vs Attributes
+
+An **argument** is an input used to configure a resource. An **attribute** is a
+property exposed by a resource that can be inspected or referenced.
+
+```hcl
+cidr_block = "10.0.0.0/16"          # argument
+aws_vpc.devops-vpc.cidr_block       # attribute reference
+```
+
+Some properties are both configurable and readable. Others, such as `id` and
+`arn`, are generated or computed and are read-only.
+
+| Category | Meaning |
+|---|---|
+| Required | Necessary configuration input |
+| Optional | Configurable input that may be omitted |
+| Computed | Value determined through Terraform or the provider |
+
+Some properties are both optional and computed. The marker
+`(known after apply)` means Terraform cannot determine the final value during
+planning; examples include generated IDs and allocated IPv6 ranges.
+
+Attributes are not exclusively AWS-generated. Some attributes reflect
+user-specified arguments or provider defaults.
+
+## IPv6 and Dual-Stack VPCs
+
+An `aws_vpc` can request an Amazon-provided IPv6 CIDR during creation:
+
+```hcl
+resource "aws_vpc" "devops-vpc" {
+  cidr_block                       = "10.0.0.0/16"
+  assign_generated_ipv6_cidr_block = true
+
+  tags = {
+    Name = "devops-vpc"
+  }
+}
+```
+
+AWS allocates a `/56` IPv6 prefix. The `aws_vpc` argument is appropriate when
+creating a new dual-stack VPC. The separate
+`aws_vpc_ipv6_cidr_block_association` resource manages an IPv6 association for an
+existing VPC. Adding both for the same allocation would be redundant.
+
+Relevant state attributes include `ipv6_cidr_block`, `ipv6_association_id`,
+`ipv6_ipam_pool_id`, `ipv6_netmask_length` and
+`ipv6_cidr_block_network_border_group`. A `null` IPAM pool identifier or a
+`ipv6_netmask_length` of `0` does not mean the allocated prefix is `/0`.
+
+See the [Day 06 dual-stack VPC assignment](../terraform/day-06/README.md).
+
 ## Variables, Locals and Outputs
 
 _To be populated as assignments are completed._
@@ -63,6 +116,12 @@ infrastructure identities. The default local state file is `terraform.tfstate`.
 State supports change detection, dependency management and avoidance of duplicate
 provisioning. It can contain sensitive values, so it should not be committed to
 Git or shared without protection.
+
+`terraform state list` confirms which resource addresses are tracked, but it does
+not show their attributes. `terraform state show` displays the recorded attributes
+for one resource and is read-only; it displays stored state rather than
+necessarily querying live infrastructure. Detailed state inspection is therefore
+needed to verify values such as an allocated IPv6 range.
 
 For collaborative work, use remote state storage with access controls and state
 locking. Never delete state without understanding the consequences.
@@ -117,3 +176,4 @@ _To be populated as assignments are completed._
 ## Related Assignments
 
 - [Terraform Day 03 — Create an AWS VPC Using Terraform](../terraform/day-03/README.md)
+- [Terraform Day 06 — Dual-Stack VPC with Amazon-Provided IPv6](../terraform/day-06/README.md)

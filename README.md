@@ -43,18 +43,20 @@ tables indicate that no assignments have been documented yet.
 | [02](linux-devops/day-02/README.md) | Temporary Linux User with Account Expiration | Account expiration, lifecycle | Verified |
 | [03](linux-devops/day-03/README.md) | Disable Direct Root SSH Login Across Multiple Servers | OpenSSH, access control | Implemented |
 | [04](linux-devops/day-04/README.md) | Bash Script Execution Permissions | chmod, least privilege | Verified |
+| [06](linux-devops/day-06/README.md) | Cron Job Scheduling Across Application Servers | Cron, systemd, package management | Implemented |
 
 ### AWS
 
 | Task | Assignment | Main concepts | Status |
 |---|---|---|---|
-| — | No assignments documented yet | — | — |
+| [06](aws/day-06/README.md) | EC2 Instance Provisioning | EC2, AMIs, key pairs, security groups, EBS | Implemented |
 
 ### Terraform
 
 | Task | Assignment | Main concepts | Status |
 |---|---|---|---|
 | [03](terraform/day-03/README.md) | Create an AWS VPC Using Terraform | VPC, IPv4 CIDR planning, Terraform resources and state | Verified |
+| [06](terraform/day-06/README.md) | Dual-Stack VPC with Amazon-Provided IPv6 | IPv6, dual-stack VPC, arguments and attributes, state | Verified |
 
 ### AI and Python Automation
 
@@ -76,8 +78,12 @@ Tools and concepts covered so far include:
 - OpenSSH server configuration and systemd service management.
 - Linux file permissions and `chmod`.
 - Secure remote administration over SSH.
-- Terraform workflow and Infrastructure as Code fundamentals.
-- AWS VPC provisioning and IPv4 CIDR planning.
+- Cron scheduling, cronie and root crontab management.
+- Linux package management with `rpm`, `yum` and `dnf`.
+- Shell output redirection and service log inspection.
+- Amazon EC2 provisioning, AMIs, key pairs and security groups.
+- AWS VPC provisioning, IPv4 CIDR planning and dual-stack IPv6 networking.
+- Terraform workflow, arguments, attributes, resource references and state.
 
 Python, AI services and MLOps tooling are added as those tracks progress.
 
@@ -86,6 +92,7 @@ Python, AI services and MLOps tooling are added as those tracks progress.
 ```text
 100-days-of-DevOps/
 ├── README.md
+├── AGENTS.md          # Documentation standards and repository conventions
 ├── .gitignore
 ├── linux-devops/     # Linux, system administration and the 100 Days challenge
 ├── aws/              # AWS console and CLI assignments
@@ -99,7 +106,8 @@ Python, AI services and MLOps tooling are added as those tracks progress.
 
 Every assignment README follows a consistent structure: business scenario, task
 requirements, task interpretation, implementation, command explanations, technical
-concepts, verification, key takeaways, skills acquired and a CV achievement.
+concepts, verification, key takeaways, skills acquired and a CV achievement. The
+full conventions are recorded in [AGENTS.md](AGENTS.md).
 
 ## Reference Material
 

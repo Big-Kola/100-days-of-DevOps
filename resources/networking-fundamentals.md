@@ -86,6 +86,44 @@ The standard private IPv4 ranges are:
 AWS reserves five IPv4 addresses within each standard subnet. Address counts are
 therefore total capacity, not the number of usable EC2 addresses.
 
+## IPv6 Addressing and Dual-Stack Networks
+
+IPv6 addresses are 128 bits long and are written as eight hexadecimal groups
+separated by colons. Leading zeros within a group may be omitted, and one
+consecutive run of zero groups may be compressed with `::`.
+
+```text
+2001:0db8:1234:ab00:0000:0000:0000:0000
+2001:db8:1234:ab00::
+```
+
+The documentation prefix `2001:db8::/32` is reserved for illustrative examples.
+
+The number of IPv6 addresses in a prefix is:
+
+```text
+Total IPv6 addresses = 2^(128 - prefix)
+```
+
+| Prefix | Total addresses |
+|---|---|
+| /56 | 2^72 = 4,722,366,482,869,645,213,696 |
+| /64 | 2^64 = 18,446,744,073,709,551,616 |
+
+A `/56` allocation can be divided into `/64` subnets:
+
+```text
+Number of /64 subnets = 2^(64 - 56) = 256
+```
+
+A dual-stack network supports IPv4 and IPv6 concurrently. In AWS, an
+`aws_vpc` can request an Amazon-provided IPv6 CIDR with
+`assign_generated_ipv6_cidr_block = true`. AWS allocates a `/56` prefix.
+
+A dual-stack VPC does not automatically configure instances for IPv6. IPv6
+subnets, interface addressing, routes, security group rules and network ACL rules
+are also required.
+
 ## Ports and Protocols
 
 _To be populated as assignments are completed._
@@ -109,3 +147,5 @@ resources reachable from the internet.
 ## Related Assignments
 
 - [Terraform Day 03 — Create an AWS VPC Using Terraform](../terraform/day-03/README.md)
+- [Terraform Day 06 — Dual-Stack VPC with Amazon-Provided IPv6](../terraform/day-06/README.md)
+- [AWS Day 06 — EC2 Instance Provisioning](../aws/day-06/README.md)

@@ -8,6 +8,7 @@ state management and AWS provisioning.
 | Task | Assignment | Main concepts | Status |
 |---|---|---|---|
 | [03](day-03/README.md) | Create an AWS VPC Using Terraform | VPC, IPv4 CIDR planning, resources, state | Verified |
+| [06](day-06/README.md) | Dual-Stack VPC with Amazon-Provided IPv6 | IPv6, dual-stack VPC, arguments and attributes, state | Verified |
 
 ## Scope
 
@@ -19,6 +20,7 @@ Typical topics in this track include:
 - Data sources and meta-arguments.
 - Remote state and backends.
 - Modules and reusable configuration.
+- IPv4 and IPv6 CIDR planning, including dual-stack VPCs.
 - Provisioning AWS infrastructure with Terraform.
 
 ## Notes

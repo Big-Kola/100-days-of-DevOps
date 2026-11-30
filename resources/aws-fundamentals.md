@@ -8,15 +8,65 @@ _To be populated as assignments are completed._
 
 ## EC2 and Key Pairs
 
-_To be populated as assignments are completed._
+Amazon Elastic Compute Cloud provides resizable virtual servers. An EC2 instance
+combines an AMI, an instance type, network placement, security groups, storage and
+optional authentication material.
+
+- An **AMI** defines the initial operating system and software environment.
+- An **instance type** defines the allocated compute, memory and network
+  resources. `t2.micro` is a burstable type with 1 vCPU and 1 GiB of RAM.
+- A **key pair** provides SSH public key authentication. The public key is
+  associated with the instance and the private key is retained by the user. RSA is
+  one supported key type.
+- The EC2 **Name** field creates a `Name` tag; it is not the unique instance ID.
+- A **root volume** is created during launch and contains the operating system.
+  It is distinct from an independently provisioned EBS volume.
+- Common lifecycle states are pending, running, stopping, stopped, shutting down
+  and terminated.
+- **System status checks** monitor AWS infrastructure; **instance status checks**
+  monitor the operating system and instance configuration. A running instance is
+  not necessarily a fully healthy instance.
+- Automatically assigned public IPv4 addresses are not the same as Elastic IPs.
+  Public IPs can change after stop and start, while a retained Elastic IP can
+  provide a stable endpoint.
+- Detailed CloudWatch monitoring changes metric granularity; disabling it does not
+  necessarily remove all basic EC2 metrics.
+
+Related assignment: [AWS Day 06 — EC2 Instance Provisioning](../aws/day-06/README.md).
 
 ## VPCs and Subnets
 
-_To be populated as assignments are completed._
+A VPC is a logically isolated virtual network. A subnet is a smaller network
+within a VPC and resides in a single Availability Zone. A VPC can contain IPv4
+and IPv6 address space.
+
+AWS IPv4 VPC CIDR blocks generally support prefixes between `/16` and `/28`. AWS
+reserves five IPv4 addresses within each standard subnet.
+
+A dual-stack VPC supports IPv4 and IPv6. `assign_generated_ipv6_cidr_block = true`
+requests an Amazon-provided IPv6 CIDR, which uses a `/56` prefix. Supporting IPv6
+on the VPC does not automatically configure instances, routes or security rules
+for IPv6.
+
+Related assignments: [Terraform Day 03](../terraform/day-03/README.md),
+[Terraform Day 06](../terraform/day-06/README.md).
 
 ## Security Groups and Network ACLs
 
-_To be populated as assignments are completed._
+Security groups are stateful virtual firewalls associated with resources such as
+EC2 network interfaces. They evaluate rules to allow traffic and normally permit
+return traffic for allowed connections.
+
+The **default security group** normally permits inbound traffic from resources
+associated with the same security group and allows outbound traffic. It does not
+ordinarily permit arbitrary external SSH connections.
+
+A valid key pair, network connectivity, security group rules and operating system
+permissions are independent requirements. A key pair alone does not guarantee SSH
+connectivity.
+
+Network ACLs operate at the subnet level and are stateless, so return traffic must
+be explicitly allowed by the applicable rules.
 
 ## S3 and Versioning
 
@@ -26,6 +76,24 @@ _To be populated as assignments are completed._
 
 _To be populated as assignments are completed._
 
+## CloudWatch Monitoring
+
+Amazon CloudWatch provides monitoring for AWS resources and applications. EC2
+publishes basic metrics, and detailed monitoring can provide more frequent metric
+delivery. Monitoring should be combined with status checks and application-level
+health verification.
+
 ## Cloud Security and Cost Awareness
 
-_To be populated as assignments are completed._
+- Apply least-privilege security groups and avoid unnecessary public exposure.
+- Encrypt EBS storage where appropriate.
+- Handle private keys securely and never publish them.
+- Select instance types and storage according to workload requirements.
+- Monitor instance health and review resource utilisation.
+- Running instances, allocated storage and public addresses can incur charges.
+- Remove unused resources and understand the billing implications of each service.
+
+These are production recommendations. Lab assignments may intentionally use
+simpler settings to satisfy the task requirements.
+
+Related assignment: [AWS Day 06 — EC2 Instance Provisioning](../aws/day-06/README.md).

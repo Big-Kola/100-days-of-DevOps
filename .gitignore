@@ -25,7 +25,9 @@ __pycache__/
 *.tfplan
 crash.log
 terraform.tfvars
+terraform.tfvars.json
 *.auto.tfvars
+*.auto.tfvars.json
 # Keep the dependency lock file tracked
 !.terraform.lock.hcl
 

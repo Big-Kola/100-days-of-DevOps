@@ -40,7 +40,41 @@ Related assignments: [Day 01](../linux-devops/day-01/README.md),
 - **Verification** should confirm both service health and actual connectivity, not
   only the contents of a configuration file.
 
-Related assignments: [Day 03](../linux-devops/day-03/README.md).
+Related assignments: [Day 03](../linux-devops/day-03/README.md),
+[Day 06](../linux-devops/day-06/README.md).
+
+## Linux Task Automation and Scheduling
+
+- **Cron** is the traditional Linux scheduling mechanism. **Cronie** is a package
+  that provides the implementation, **crond** is the background daemon and
+  **crontab** is both the schedule and the utility used to manage it.
+- **Anacron** complements cron by running periodic jobs that may have been missed
+  while a system was unavailable.
+- A user crontab has five scheduling fields followed by a command:
+  minute, hour, day of month, month and day of week.
+- Operators include `*` (every value), `/` (step), `,` (list) and `-` (range).
+  Traditional cron generally uses OR matching when both day-of-month and
+  day-of-week are restricted.
+- `crontab -e` validates and installs the edited schedule automatically; a
+  service restart is not required. `crontab -l` lists the installed schedule.
+- Root's personal crontab runs commands with root privileges. System-wide
+  crontabs in `/etc/crontab` and `/etc/cron.d/` include a username field.
+- **Daemons** are background processes. Installing a package does not necessarily
+  start its daemon, and starting a daemon does not necessarily enable it at boot.
+- **Active** describes the current runtime state; **enabled** describes persistent
+  startup configuration. `systemctl is-active` and `systemctl is-enabled` check
+  these separately.
+- **Journald** records service logs. `journalctl -u <unit>` filters by unit,
+  `--no-pager` prints directly and `-n` limits the number of entries.
+- **Standard streams** are standard input (`0`), standard output (`1`) and
+  standard error (`2`). `>` creates or truncates a file, while `>>` appends.
+- Production jobs should use absolute paths, account for cron's limited
+  environment, apply least privilege, log results, avoid unnecessary root
+  execution and protect output files in world-writable directories.
+- Repeating identical manual work across many servers highlights the value of
+  configuration management and orchestration tools such as Ansible.
+
+Related assignments: [Day 06](../linux-devops/day-06/README.md).
 
 ## Linux Infrastructure Security
 
@@ -62,4 +96,5 @@ Related assignments: [Day 03](../linux-devops/day-03/README.md).
   made readable and executable (`555`) without granting write access.
 
 Related assignments: [Day 03](../linux-devops/day-03/README.md),
-[Day 04](../linux-devops/day-04/README.md).
+[Day 04](../linux-devops/day-04/README.md),
+[Day 06](../linux-devops/day-06/README.md).
