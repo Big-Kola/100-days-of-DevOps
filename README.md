@@ -43,12 +43,14 @@ tables indicate that no assignments have been documented yet.
 | [02](linux-devops/day-02/README.md) | Temporary Linux User with Account Expiration | Account expiration, lifecycle | Verified |
 | [03](linux-devops/day-03/README.md) | Disable Direct Root SSH Login Across Multiple Servers | OpenSSH, access control | Implemented |
 | [04](linux-devops/day-04/README.md) | Bash Script Execution Permissions | chmod, least privilege | Verified |
+| [05](linux-devops/day-05/README.md) | SELinux Installation and Configuration | SELinux, MAC, package management | Verified |
 | [06](linux-devops/day-06/README.md) | Cron Job Scheduling Across Application Servers | Cron, systemd, package management | Implemented |
 
 ### AWS
 
 | Task | Assignment | Main concepts | Status |
 |---|---|---|---|
+| [05](aws/day-05/README.md) | Create an EBS Volume | EBS, gp3, block storage, IOPS | Implemented |
 | [06](aws/day-06/README.md) | EC2 Instance Provisioning | EC2, AMIs, key pairs, security groups, EBS | Implemented |
 
 ### Terraform
@@ -56,6 +58,7 @@ tables indicate that no assignments have been documented yet.
 | Task | Assignment | Main concepts | Status |
 |---|---|---|---|
 | [03](terraform/day-03/README.md) | Create an AWS VPC Using Terraform | VPC, IPv4 CIDR planning, Terraform resources and state | Verified |
+| [04](terraform/day-04/README.md) | Create a VPC with a Specified CIDR Block | VPC, specified CIDR, plan attributes, state | Verified |
 | [06](terraform/day-06/README.md) | Dual-Stack VPC with Amazon-Provided IPv6 | IPv6, dual-stack VPC, arguments and attributes, state | Verified |
 
 ### AI and Python Automation
@@ -80,9 +83,12 @@ Tools and concepts covered so far include:
 - Secure remote administration over SSH.
 - Cron scheduling, cronie and root crontab management.
 - Linux package management with `rpm`, `yum` and `dnf`.
+- SELinux, Mandatory Access Control, security contexts and package verification.
 - Shell output redirection and service log inspection.
 - Amazon EC2 provisioning, AMIs, key pairs and security groups.
+- Amazon EBS block storage, `gp3` performance, IOPS and encryption fundamentals.
 - AWS VPC provisioning, IPv4 CIDR planning and dual-stack IPv6 networking.
+- AWS route tables, network ACLs, DNS, DHCP and Availability Zone awareness.
 - Terraform workflow, arguments, attributes, resource references and state.
 
 Python, AI services and MLOps tooling are added as those tracks progress.

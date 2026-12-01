@@ -98,3 +98,45 @@ Related assignments: [Day 06](../linux-devops/day-06/README.md).
 Related assignments: [Day 03](../linux-devops/day-03/README.md),
 [Day 04](../linux-devops/day-04/README.md),
 [Day 06](../linux-devops/day-06/README.md).
+
+## SELinux and Mandatory Access Control
+
+- **SELinux** (Security-Enhanced Linux) is a kernel security mechanism that
+  implements Mandatory Access Control through centrally defined policy.
+- **DAC** (Discretionary Access Control) is the traditional ownership and
+  permission model. File owners can generally change permissions with `chmod` and
+  `chown`.
+- **MAC** (Mandatory Access Control) adds policy decisions based on security
+  contexts. Changing ordinary permission bits does not override a restrictive
+  SELinux policy.
+- Both layers must allow an operation when SELinux is enforcing. This is an
+  example of defence in depth.
+- SELinux modes are **enforcing** (policy loaded and violations blocked),
+  **permissive** (policy loaded and violations logged but generally allowed) and
+  **disabled** (no policy loaded or enforced).
+- SELinux labels have the form `user:role:type:level`, for example
+  `system_u:object_r:httpd_sys_content_t:s0`. The **type** component is central to
+  type enforcement.
+- Common process domains and resource types include `httpd_t` for the Apache
+  process, `httpd_sys_content_t` for web content, `user_home_t` for home
+  directories, `shadow_t` for shadow password data and `mysqld_db_t` for MySQL
+  data.
+- **Runtime state** (`sestatus`, `getenforce`) describes the current kernel
+  behaviour. **Persistent configuration** (`/etc/selinux/config`) describes what
+  should happen after the next boot. The two can disagree.
+- The `SELINUX=` setting accepts `enforcing`, `permissive` or `disabled`.
+  `SELINUXTYPE=targeted` selects the targeted policy.
+- On RHEL 9-based systems, `SELINUX=disabled` prevents policy loading but may not
+  remove every kernel hook. Complete kernel-level disabling can be requested with
+  the boot parameter `selinux=0`, applied through a tool such as `grubby`. That is
+  a separate change from editing `/etc/selinux/config`.
+- Installing packages and management utilities does not prove that enforcement is
+  active. Package availability, policy loading and kernel configuration are
+  distinct.
+- A controlled rollout installs packages first, reviews application requirements,
+  prepares policy and labels, tests in permissive mode and only then enables
+  enforcing mode with monitoring.
+- Back up `/etc/selinux/config` before editing it, and respect approved
+  maintenance windows rather than rebooting a server without authorisation.
+
+Related assignment: [Day 05](../linux-devops/day-05/README.md).

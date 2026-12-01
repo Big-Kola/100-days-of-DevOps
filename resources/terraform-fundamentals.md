@@ -71,6 +71,68 @@ planning; examples include generated IDs and allocated IPv6 ranges.
 Attributes are not exclusively AWS-generated. Some attributes reflect
 user-specified arguments or provider defaults.
 
+### CIDR Planning and Business Requirements
+
+An argument can be technically required, required by a business specification or
+optional with a default.
+
+- `cidr_block` is technically required for a standard explicitly addressed IPv4
+  VPC.
+- The exact value may be an engineering choice or a business requirement.
+- `instance_tenancy` is optional because `default` is the provider default.
+- A `Name` tag is not technically mandatory but may be required by the task.
+
+For an IPv4 VPC:
+
+```text
+Total addresses = 2^(32 - prefix)
+```
+
+A `/16` VPC contains 65,536 total addresses and a `/24` VPC contains 256. These are
+address-space capacities, not usable EC2 address counts.
+
+AWS IPv4 VPC CIDR blocks generally support prefixes between `/16` and `/28`. A
+subnet must be the same size as the VPC or smaller, so a `/16` subnet cannot fit
+inside a `/24` VPC.
+
+Avoid overlapping CIDR ranges when future VPC peering, routing or hybrid
+connectivity is anticipated. See the
+[Networking Fundamentals](networking-fundamentals.md) page for the full CIDR and
+subnet planning reference.
+
+### Plan Attributes, Tags and Computed Values
+
+A plan can expose attributes that are not arguments in the configuration. These
+include identifiers created automatically by AWS, such as default security group,
+route table and network ACL identifiers.
+
+| Attribute type | Meaning |
+|---|---|
+| Explicit argument | Value supplied in configuration. |
+| Default value | Value applied by the provider when the argument is omitted. |
+| Computed attribute | Value determined during provisioning. |
+
+The marker `(known after apply)` means the value cannot be resolved until the
+provider performs the create operation. An unknown value is not a guarantee that
+the final value will be non-empty; an optional attribute may resolve to `null`.
+
+Resource-level tags and provider default tags are different:
+
+- `tags` contains the tags explicitly configured on the resource.
+- `tags_all` combines resource tags with applicable provider `default_tags`.
+
+```hcl
+tags = {
+  "Name" = "datacenter-vpc"
+}
+
+tags_all = {
+  "Name" = "datacenter-vpc"
+}
+```
+
+The two match when no provider default tags apply.
+
 ## IPv6 and Dual-Stack VPCs
 
 An `aws_vpc` can request an Amazon-provided IPv6 CIDR during creation:
@@ -176,4 +238,5 @@ _To be populated as assignments are completed._
 ## Related Assignments
 
 - [Terraform Day 03 — Create an AWS VPC Using Terraform](../terraform/day-03/README.md)
+- [Terraform Day 04 — Create a VPC with a Specified CIDR Block](../terraform/day-04/README.md)
 - [Terraform Day 06 — Dual-Stack VPC with Amazon-Provided IPv6](../terraform/day-06/README.md)

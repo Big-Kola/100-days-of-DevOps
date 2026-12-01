@@ -7,6 +7,7 @@ the AWS CLI or Terraform where applicable.
 
 | Task | Assignment | Main concepts | Status |
 |---|---|---|---|
+| [05](day-05/README.md) | Create an EBS Volume | EBS, gp3, block storage, IOPS | Implemented |
 | [06](day-06/README.md) | EC2 Instance Provisioning | EC2, AMIs, key pairs, security groups, EBS | Implemented |
 
 ## Scope

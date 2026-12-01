@@ -11,6 +11,7 @@ of DevOps challenge and related KodeKloud Engineer tasks.
 | [02](day-02/README.md) | Temporary Linux User with Account Expiration | Account expiration, lifecycle | Verified |
 | [03](day-03/README.md) | Disable Direct Root SSH Login Across Multiple Servers | OpenSSH, access control | Implemented |
 | [04](day-04/README.md) | Bash Script Execution Permissions | chmod, least privilege | Verified |
+| [05](day-05/README.md) | SELinux Installation and Configuration | SELinux, MAC, package management | Verified |
 | [06](day-06/README.md) | Cron Job Scheduling Across Application Servers | Cron, systemd, package management | Implemented |
 
 Status meanings:

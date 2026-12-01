@@ -144,8 +144,98 @@ Segmentation is implemented with subnets, route tables, internet gateways, netwo
 ACLs and security groups. Creating a VPC alone does not create servers or make
 resources reachable from the internet.
 
+## Availability Zones and Zonal Resources
+
+A **region** is a geographic area containing multiple isolated Availability Zones.
+An **Availability Zone** is one or more discrete data centres within a region.
+
+An EBS volume is a zonal resource. A volume in `us-east-1a` cannot normally be
+attached to an EC2 instance in `us-east-1b`. The volume can be recreated in another
+Availability Zone from a snapshot.
+
+## Route Tables
+
+A route table determines where traffic is sent based on the destination address.
+Every VPC has a main route table, and a subnet without an explicit association uses
+it.
+
+| Destination | Target | Meaning |
+|---|---|---|
+| `192.168.0.0/24` | `local` | Traffic within the VPC stays local. |
+| `0.0.0.0/0` | Internet gateway | Illustrative route for internet-bound IPv4 traffic. |
+
+The `local` route is created automatically. An internet gateway route must be
+added deliberately and requires an attached internet gateway.
+
+The `default_route_table_id` identifies the original route table; the
+`main_route_table_id` identifies the table currently designated as main. They
+normally start as the same table.
+
+## Security Groups vs Network ACLs
+
+| Feature | Security group | Network ACL |
+|---|---|---|
+| Boundary | Resource or network interface | Subnet |
+| Allow rules | Supported | Supported |
+| Explicit deny rules | Not supported | Supported |
+| Connection tracking | Stateful | Stateless |
+| Rule evaluation | Applicable rules evaluated collectively | Numbered rules evaluated in order |
+| Default behaviour | Restricted inbound, allowed outbound | Default ACL allows inbound and outbound |
+
+A **stateful** firewall tracks connections and automatically permits response
+traffic. A **stateless** firewall evaluates each direction independently, so return
+traffic must be explicitly allowed.
+
+The default security group normally permits inbound traffic from resources
+associated with the same group. It does not ordinarily permit arbitrary external
+SSH access.
+
+## DNS and DHCP
+
+DNS, the Domain Name System, resolves names into IP addresses and provides other
+records. A client asks a resolver for a name, receives an address and connects to
+the destination. Linux hostname resolution can also use `/etc/hosts`.
+
+DHCP, the Dynamic Host Configuration Protocol, supplies network configuration
+automatically. In AWS, DHCP options can provide DNS server addresses, domain names,
+NTP server information where configured and relevant NetBIOS settings. The
+`dhcp_options_id` attribute identifies the options set associated with a VPC.
+
+| VPC attribute | Purpose |
+|---|---|
+| `enable_dns_support` | Enables resolution through the Amazon-provided DNS resolver. |
+| `enable_dns_hostnames` | Controls AWS DNS hostname behaviour for eligible resources. |
+
+Both are required for certain private DNS capabilities. Enabling DNS support does
+not by itself allocate IPv6 or create an internet gateway.
+
+## Automatically Created VPC Components
+
+Creating a VPC automatically creates a default network ACL, a default route table,
+a main route table, a default security group and a DHCP options association.
+
+It does not automatically create subnets, EC2 instances, an internet gateway or
+the routes required for internet access.
+
+## Network Address Usage
+
+AWS Network Address Usage monitoring helps with network resource monitoring,
+CloudWatch integration, utilisation review, capacity planning and service quota
+awareness.
+
+NAU is not simply a count of allocated IPv4 addresses. It measures relevant network
+address usage for the VPC design.
+
+## Instance Tenancy
+
+`instance_tenancy = "default"` allows EC2 instances to use shared physical hardware
+with logical isolation and is also the provider default. `dedicated` tenancy uses
+hardware dedicated to the account and generally costs more.
+
 ## Related Assignments
 
 - [Terraform Day 03 — Create an AWS VPC Using Terraform](../terraform/day-03/README.md)
+- [Terraform Day 04 — Create a VPC with a Specified CIDR Block](../terraform/day-04/README.md)
 - [Terraform Day 06 — Dual-Stack VPC with Amazon-Provided IPv6](../terraform/day-06/README.md)
+- [AWS Day 05 — Create an EBS Volume](../aws/day-05/README.md)
 - [AWS Day 06 — EC2 Instance Provisioning](../aws/day-06/README.md)

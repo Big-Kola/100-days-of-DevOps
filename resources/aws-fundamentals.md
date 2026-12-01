@@ -34,6 +34,66 @@ optional authentication material.
 
 Related assignment: [AWS Day 06 — EC2 Instance Provisioning](../aws/day-06/README.md).
 
+## EBS and Block Storage
+
+Amazon Elastic Block Store provides persistent block storage for EC2 instances. An
+EBS volume behaves like a virtual disk and can be created before an instance
+exists.
+
+| Storage model | Service | Typical use |
+|---|---|---|
+| Block | Amazon EBS | Operating systems, applications and databases |
+| Object | Amazon S3 | Backups, media, archives and object versioning |
+| File | Amazon EFS | Shared filesystem access across instances |
+
+EBS is zonal. A volume in one Availability Zone cannot normally be attached to an
+instance in a different Availability Zone. It can be recreated elsewhere from a
+snapshot.
+
+| Volume type | Technology | Typical workload |
+|---|---|---|
+| `gp2` | General Purpose SSD | General applications |
+| `gp3` | General Purpose SSD | General applications and operating systems |
+| `io1` | Provisioned IOPS SSD | Performance-sensitive databases |
+| `io2` | Provisioned IOPS SSD | Demanding critical workloads |
+| `st1` | Throughput Optimised HDD | Large sequential workloads |
+| `sc1` | Cold HDD | Infrequently accessed data |
+
+`gp3` provides a baseline of 3,000 IOPS and 125 MiB/s and allows performance to be
+configured independently of capacity. `gp2` baseline performance is more closely
+tied to capacity.
+
+| Metric | Meaning |
+|---|---|
+| Capacity | Total data that can be stored |
+| IOPS | Input/output operations per second |
+| Throughput | Data transferred per second |
+| Latency | Time to complete an individual operation |
+
+The theoretical relationship is:
+
+```text
+Throughput = IOPS × I/O size
+```
+
+It is a simplification. Actual performance depends on workload, queue depth,
+latency, I/O characteristics and instance limits.
+
+Binary and decimal units differ: 2 GiB is `2 × 1024³` bytes, or 2,147,483,648
+bytes, which is approximately 2.147 GB.
+
+An EBS volume is persistent across instance reboots, stops and detachment. It can
+be lost on volume deletion unless protected by snapshots. The EC2 termination
+behaviour depends on the Delete on Termination setting.
+
+EBS encryption uses AES-256 and integrates with AWS KMS. It protects data at rest,
+data in transit on supported paths, snapshots and volumes restored from encrypted
+snapshots. An existing unencrypted volume cannot simply be switched in place; an
+illustrative migration is to snapshot the volume, create an encrypted replacement
+from the snapshot, verify it and retire the original.
+
+Related assignment: [AWS Day 05 — Create an EBS Volume](../aws/day-05/README.md).
+
 ## VPCs and Subnets
 
 A VPC is a logically isolated virtual network. A subnet is a smaller network
@@ -49,6 +109,7 @@ on the VPC does not automatically configure instances, routes or security rules
 for IPv6.
 
 Related assignments: [Terraform Day 03](../terraform/day-03/README.md),
+[Terraform Day 04](../terraform/day-04/README.md),
 [Terraform Day 06](../terraform/day-06/README.md).
 
 ## Security Groups and Network ACLs

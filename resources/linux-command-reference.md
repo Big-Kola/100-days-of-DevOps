@@ -23,7 +23,7 @@ it is a supplementary example.
 | `ls -l` | Displays detailed file information. | Days 03–04, Day 06 reference |
 | `cd` | Changes the current working directory. | Day 04 |
 | `cat` | Displays file contents. | Day 06 verification |
-| `which` | Locates an executable within the command search path. | Day 01 |
+| `which` | Locates an executable within the command search path. | Days 01 and 05 |
 
 ## User and Account Management
 
@@ -44,8 +44,12 @@ it is a supplementary example.
 | Command | Purpose | Source |
 |---|---|---|
 | `rpm -q cronie` | Queries whether the cronie package is recorded in the RPM database. | Day 06 verification |
+| `rpm -q selinux-policy selinux-policy-targeted policycoreutils libselinux-utils policycoreutils-python-utils setools-console` | Queries the six SELinux packages. | Day 05 |
 | `yum install cronie` | Installs cronie using the yum-compatible interface. | Day 06 research |
 | `dnf install -y cronie` | Installs cronie using DNF and answers the confirmation prompt automatically. | Day 06 reference |
+| `dnf repolist enabled` | Lists enabled package repositories. | Day 05 reference |
+| `dnf install -y selinux-policy selinux-policy-targeted policycoreutils libselinux-utils` | Installs the core SELinux packages and dependencies. | Day 05 |
+| `dnf install -y policycoreutils-python-utils setools-console` | Installs additional SELinux management and analysis utilities. | Day 05 |
 
 ## Cron and Scheduled Tasks
 
@@ -65,10 +69,28 @@ it is a supplementary example.
 | Command | Purpose | Source |
 |---|---|---|
 | `mkdir -p` | Creates a directory and missing parent directories. | Day 03 |
-| `cp` | Copies files. | Day 03 |
-| `vi` | Opens a terminal-based text editor. | Day 03 |
+| `cp` | Copies files. | Days 03 and 05 |
+| `cp /etc/selinux/config /etc/selinux/config.bak` | Creates a backup of the SELinux configuration before editing. | Day 05 |
+| `vi` | Opens a terminal-based text editor. | Days 03 and 05 |
 | `vim` | Opens the Vi Improved text editor. | Reference |
-| `grep` | Searches and filters text. | Day 03 |
+| `grep` | Searches and filters text. | Days 03 and 05 |
+| `grep '^SELINUX=' /etc/selinux/config` | Displays the active SELINUX setting while excluding commented examples. | Day 05 |
+| `cat /etc/os-release` | Displays operating system identification information. | Day 05 |
+| `ls -l /etc/selinux/config*` | Lists the SELinux configuration file and its backup. | Day 05 |
+
+## SELinux
+
+| Command | Purpose | Source |
+|---|---|---|
+| `sestatus` | Displays the current SELinux status and policy information. | Day 05 |
+| `getenforce` | Displays the current SELinux mode. | Reference |
+| `setenforce` | Switches an active SELinux system between enforcing and permissive modes. | Reference |
+| `semanage` | Manages SELinux policy settings, contexts and port mappings. | Day 05 utility check |
+| `restorecon` | Restores expected SELinux security contexts. | Day 05 utility check |
+| `setsebool` | Changes SELinux policy boolean settings. | Day 05 utility check |
+| `ls -Z` | Displays file security contexts. | Reference |
+| `ls -lZ` | Displays long file details with security contexts. | Reference |
+| `ps -eZ` | Displays processes with their SELinux contexts. | Reference |
 
 ## SSH Server and Service Management
 
