@@ -188,6 +188,21 @@ needed to verify values such as an allocated IPv6 range.
 For collaborative work, use remote state storage with access controls and state
 locking. Never delete state without understanding the consequences.
 
+### State Security
+
+State can contain sensitive data even when the configuration contains no
+hardcoded credentials. Generated private keys, passwords and other secret values
+may be stored as attributes.
+
+- Exclude `terraform.tfstate`, `terraform.tfstate.backup`, saved plan files and
+  sensitive variable files from version control.
+- Marking an attribute as sensitive can redact CLI output, but it does not
+  necessarily prevent the value from being written to state.
+- Restrict access to state storage and use encryption where appropriate.
+- Avoid exporting private key material unless it is genuinely required.
+- Retain dependency lock files, but exclude provider caches and confidential
+  provider configuration.
+
 ### Idempotency and Drift
 
 Idempotency means repeated applies converge on the same intended state rather than
@@ -231,6 +246,81 @@ This is an implicit dependency. Explicit dependencies can be declared with
 Common meta-arguments include `count`, `for_each`, `provider`, `depends_on` and
 `lifecycle`. Terraform uses the resulting dependency graph to order operations.
 
+### Resource Relationships
+
+Terraform connects resources by passing an attribute of a supplying resource into
+an argument of a receiving resource:
+
+```hcl
+key_name = aws_key_pair.datacenter-kp.key_name
+```
+
+Memory aid: arguments receive, attributes provide, references connect and
+dependencies determine creation order.
+
+| Receiving resource | Supplying resource | Receiving argument |
+|---|---|---|
+| Subnet | VPC | `vpc_id` |
+| EC2 instance | Subnet | `subnet_id` |
+| EC2 instance | Key pair | `key_name` |
+| EC2 instance | Security group | `vpc_security_group_ids` |
+| AWS key pair | TLS private key resource | `public_key` |
+
+Resource blocks do not need to appear in dependency order. Terraform builds a
+directed dependency graph from references and orders creation accordingly.
+
+### Existing Infrastructure and Data Sources
+
+Dependencies do not have to be created in the same configuration:
+
+| Situation | Approach |
+|---|---|
+| Resource is created here | Reference its attribute. |
+| Resource exists and its identifier is known | Supply the identifier directly. |
+| Resource exists but its identifier must be discovered | Use a data source. |
+
+```hcl
+ami = "ami-0c101f26f147fa7fd"        # known identifier
+security_groups = ["default"]        # existing default VPC security group
+```
+
+A `resource` manages a lifecycle. A `data` source retrieves information without
+managing the resource. Importing an existing resource is different again: it
+brings the resource under Terraform lifecycle management.
+
+A fixed AMI ID gives predictable image selection. A data source is useful when the
+image must be discovered dynamically by filters, ownership or architecture, but it
+can introduce changes between deployments. AMI IDs are region-specific.
+
+`security_groups` accepts security group names for the default VPC approach,
+while `vpc_security_group_ids` accepts explicit identifiers, which are generally
+preferred in specific VPCs. `aws_security_group` creates a group,
+`aws_default_security_group` adopts a VPC's existing default group, and
+`data "aws_security_group"` only reads an existing group.
+
+### Multiple Providers and Generated Key Material
+
+A configuration can use several providers. The EC2 key pair example uses
+`hashicorp/tls` to generate RSA key material and `hashicorp/aws` to register the
+public key and create the instance:
+
+```hcl
+resource "tls_private_key" "datacenter-key" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
+
+resource "aws_key_pair" "datacenter-kp" {
+  key_name   = "datacenter-kp"
+  public_key = tls_private_key.datacenter-key.public_key_openssh
+}
+```
+
+`terraform init` discovers and downloads every required provider. The lock file
+records the selected provider versions for consistent installation. Terraform
+resources are not limited to cloud infrastructure; the TLS private key is a
+Terraform-managed object that does not correspond to an AWS resource.
+
 ## Modules
 
 _To be populated as assignments are completed._
@@ -240,3 +330,4 @@ _To be populated as assignments are completed._
 - [Terraform Day 03 — Create an AWS VPC Using Terraform](../terraform/day-03/README.md)
 - [Terraform Day 04 — Create a VPC with a Specified CIDR Block](../terraform/day-04/README.md)
 - [Terraform Day 06 — Dual-Stack VPC with Amazon-Provided IPv6](../terraform/day-06/README.md)
+- [Terraform Day 07 — EC2 Provisioning with an RSA Key Pair](../terraform/day-07/README.md)

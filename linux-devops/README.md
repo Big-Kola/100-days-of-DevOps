@@ -13,6 +13,7 @@ of DevOps challenge and related KodeKloud Engineer tasks.
 | [04](day-04/README.md) | Bash Script Execution Permissions | chmod, least privilege | Verified |
 | [05](day-05/README.md) | SELinux Installation and Configuration | SELinux, MAC, package management | Verified |
 | [06](day-06/README.md) | Cron Job Scheduling Across Application Servers | Cron, systemd, package management | Implemented |
+| [07](day-07/README.md) | Passwordless SSH Authentication from a Jump Host | SSH keys, ED25519, public key authentication | Implemented |
 
 Status meanings:
 

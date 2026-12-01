@@ -34,6 +34,42 @@ optional authentication material.
 
 Related assignment: [AWS Day 06 — EC2 Instance Provisioning](../aws/day-06/README.md).
 
+## EC2 Right-Sizing and Lifecycle
+
+Right-sizing matches provisioned capacity to actual workload requirements. It can
+scale up or down, and it is an ongoing activity driven by monitoring rather than a
+single measurement.
+
+| Concept | Meaning |
+|---|---|
+| Vertical scaling | Change the capacity of an existing instance. |
+| Horizontal scaling | Change the number of instances. |
+| Scale up / down | Increase or reduce existing instance capacity. |
+| Scale out / in | Increase or reduce the instance count. |
+
+Changing an instance type requires the instance to be stopped in the standard
+console workflow. For an EBS-backed instance, a stop preserves the root volume,
+operating system, installed software and EBS data, while running processes and RAM
+contents are lost. The instance ID and primary private IPv4 address are retained.
+An automatically assigned public IPv4 address is normally released and reassigned
+on the next start; a retained Elastic IP can provide a stable address. A reboot
+does not ordinarily change the automatically assigned public address.
+
+T2 instances are burstable. They earn CPU credits while below their baseline and
+consume them when bursting above it. One credit represents one vCPU at 100%
+utilisation for one minute. Two types with the same vCPU count can therefore have
+different sustained performance because memory, baseline percentage and credit
+earning rates differ. `t2.micro` has 1 vCPU and 1 GiB RAM; `t2.nano` has 1 vCPU and
+0.5 GiB RAM with a lower CPU baseline.
+
+Right-sizing decisions should consider CPU, memory, CPU credit balance, disk
+utilisation, IOPS, throughput, network traffic, application latency, error rate
+and peak workload over time. EC2 basic metrics do not expose memory or filesystem
+utilisation directly; the CloudWatch Agent or another monitoring tool is generally
+required for those.
+
+Related assignment: [AWS Day 07 — EC2 Instance Right-Sizing](../aws/day-07/README.md).
+
 ## EBS and Block Storage
 
 Amazon Elastic Block Store provides persistent block storage for EC2 instances. An
@@ -143,6 +179,21 @@ Amazon CloudWatch provides monitoring for AWS resources and applications. EC2
 publishes basic metrics, and detailed monitoring can provide more frequent metric
 delivery. Monitoring should be combined with status checks and application-level
 health verification.
+
+## FinOps and Cost Optimisation
+
+FinOps is a collaborative discipline for maximising the business value of
+technology expenditure. It combines cost visibility, resource utilisation,
+cost-aware engineering and a balance between expenditure, performance and
+reliability.
+
+- Right-sizing is a practical optimisation technique, supported by historical
+  utilisation data and an agreed performance margin.
+- Illustrative compute savings can be estimated from hourly prices, but actual
+  savings depend on operating hours, billing arrangements and separate charges for
+  storage, public IPv4 and networking.
+- Cost calculations should not be presented as realised business savings unless
+  they have actually been measured.
 
 ## Cloud Security and Cost Awareness
 

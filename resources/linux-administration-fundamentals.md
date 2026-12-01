@@ -43,6 +43,44 @@ Related assignments: [Day 01](../linux-devops/day-01/README.md),
 Related assignments: [Day 03](../linux-devops/day-03/README.md),
 [Day 06](../linux-devops/day-06/README.md).
 
+## SSH Key-Based Authentication
+
+SSH key-based authentication uses an asymmetric key pair instead of an account
+password. The client keeps the private key; the destination account stores the
+matching public key in `~/.ssh/authorized_keys`.
+
+- The private key must remain confidential and be readable only by its owner
+  (normally mode `600`). It is never copied to a destination server.
+- The public key is not secret and may be installed on many destination accounts.
+- `ssh-copy-id user@host` installs the local public key in the destination
+  account's `authorized_keys`. The first connection still requires the account
+  password unless another authentication mechanism is already available.
+- `ssh-keygen -t ed25519` generates a modern Edwards-curve key pair. ED25519 keys
+  and signatures are compact and efficient compared with RSA at comparable
+  security levels.
+- RSA remains widely supported and may be required for compatibility or by a task
+  specification. Key size affects security and performance.
+- The client proves possession of the private key cryptographically; the private
+  key itself is not transmitted to the server.
+- `authorized_keys` controls which public keys may authenticate to an account.
+  `known_hosts` records remote host keys so the client can detect unexpected
+  server identity changes. They serve opposite directions of trust.
+- Adding a public key does not disable password authentication. Changing
+  `PasswordAuthentication` or `PermitRootLogin` in `sshd_config` is a separate,
+  service-wide change that requires validation and a restart.
+- Passwordless SSH and passwordless sudo are independent mechanisms. SSH
+  authentication does not grant administrative privileges by itself.
+- `ssh -o BatchMode=yes user@host command` disables interactive prompts and is
+  useful for testing whether unattended automation can authenticate.
+- A single key trusted by many hosts increases blast radius. Isolate credentials
+  by trust boundary, rotate keys, revoke removed keys from every
+  `authorized_keys` file and restrict network access to SSH.
+- Empty-passphrase private keys simplify unattended automation but remove a layer
+  of protection. Protect them with strict file permissions, secure storage and
+  least-privilege destination accounts.
+
+Related assignment: [Day 07](../linux-devops/day-07/README.md).
+
 ## Linux Task Automation and Scheduling
 
 - **Cron** is the traditional Linux scheduling mechanism. **Cronie** is a package
@@ -97,7 +135,8 @@ Related assignments: [Day 06](../linux-devops/day-06/README.md).
 
 Related assignments: [Day 03](../linux-devops/day-03/README.md),
 [Day 04](../linux-devops/day-04/README.md),
-[Day 06](../linux-devops/day-06/README.md).
+[Day 06](../linux-devops/day-06/README.md),
+[Day 07](../linux-devops/day-07/README.md).
 
 ## SELinux and Mandatory Access Control
 

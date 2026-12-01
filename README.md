@@ -45,6 +45,7 @@ tables indicate that no assignments have been documented yet.
 | [04](linux-devops/day-04/README.md) | Bash Script Execution Permissions | chmod, least privilege | Verified |
 | [05](linux-devops/day-05/README.md) | SELinux Installation and Configuration | SELinux, MAC, package management | Verified |
 | [06](linux-devops/day-06/README.md) | Cron Job Scheduling Across Application Servers | Cron, systemd, package management | Implemented |
+| [07](linux-devops/day-07/README.md) | Passwordless SSH Authentication from a Jump Host | SSH keys, ED25519, public key authentication | Implemented |
 
 ### AWS
 
@@ -52,6 +53,7 @@ tables indicate that no assignments have been documented yet.
 |---|---|---|---|
 | [05](aws/day-05/README.md) | Create an EBS Volume | EBS, gp3, block storage, IOPS | Implemented |
 | [06](aws/day-06/README.md) | EC2 Instance Provisioning | EC2, AMIs, key pairs, security groups, EBS | Implemented |
+| [07](aws/day-07/README.md) | EC2 Instance Right-Sizing | EC2, vertical scaling, CPU credits, FinOps | Verified |
 
 ### Terraform
 
@@ -60,6 +62,7 @@ tables indicate that no assignments have been documented yet.
 | [03](terraform/day-03/README.md) | Create an AWS VPC Using Terraform | VPC, IPv4 CIDR planning, Terraform resources and state | Verified |
 | [04](terraform/day-04/README.md) | Create a VPC with a Specified CIDR Block | VPC, specified CIDR, plan attributes, state | Verified |
 | [06](terraform/day-06/README.md) | Dual-Stack VPC with Amazon-Provided IPv6 | IPv6, dual-stack VPC, arguments and attributes, state | Verified |
+| [07](terraform/day-07/README.md) | EC2 Provisioning with an RSA Key Pair | Resource relationships, key pairs, implicit dependencies, state security | Implemented |
 
 ### AI and Python Automation
 
@@ -90,6 +93,9 @@ Tools and concepts covered so far include:
 - AWS VPC provisioning, IPv4 CIDR planning and dual-stack IPv6 networking.
 - AWS route tables, network ACLs, DNS, DHCP and Availability Zone awareness.
 - Terraform workflow, arguments, attributes, resource references and state.
+- SSH key-based authentication, ED25519 key generation and non-interactive access.
+- EC2 right-sizing, vertical scaling, CPU credits and FinOps cost awareness.
+- Interconnected Terraform resources, implicit dependencies and state security.
 
 Python, AI services and MLOps tooling are added as those tracks progress.
 

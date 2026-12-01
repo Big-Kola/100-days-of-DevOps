@@ -8,10 +8,19 @@ it is a supplementary example.
 
 | Command | Purpose | Source |
 |---|---|---|
-| `ssh username@hostname` | Establishes a secure remote connection. | Days 01–06 |
+| `ssh username@hostname` | Establishes a secure remote connection. | Days 01–07 |
+| `ssh -o BatchMode=yes user@host command` | Runs a remote command while disabling interactive authentication prompts. | Day 07 reference |
 | `hostname` | Displays the current system hostname. | Day 01 |
 | `whoami` | Displays the current effective username. | Day 01 |
-| `exit` | Terminates the current shell or SSH session. | Day 03 |
+| `exit` | Terminates the current shell or SSH session. | Days 03 and 07 |
+
+## SSH Keys and Authentication
+
+| Command | Purpose | Source |
+|---|---|---|
+| `ssh-keygen -t ed25519` | Generates an ED25519 public/private key pair. | Day 07 |
+| `ssh-copy-id user@host` | Installs the local public key in a remote account's `authorized_keys`. | Day 07 |
+| `ls -la ~/.ssh/` | Lists the user's SSH directory, including hidden entries and permissions. | Day 07 |
 
 ## Filesystem Navigation and Inspection
 

@@ -10,6 +10,7 @@ state management and AWS provisioning.
 | [03](day-03/README.md) | Create an AWS VPC Using Terraform | VPC, IPv4 CIDR planning, resources, state | Verified |
 | [04](day-04/README.md) | Create a VPC with a Specified CIDR Block | VPC, specified CIDR, plan attributes, state | Verified |
 | [06](day-06/README.md) | Dual-Stack VPC with Amazon-Provided IPv6 | IPv6, dual-stack VPC, arguments and attributes, state | Verified |
+| [07](day-07/README.md) | EC2 Provisioning with an RSA Key Pair | Resource relationships, key pairs, implicit dependencies, state security | Implemented |
 
 ## Scope
 
