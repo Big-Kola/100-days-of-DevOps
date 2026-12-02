@@ -169,6 +169,53 @@ be explicitly allowed by the applicable rules.
 
 _To be populated as assignments are completed._
 
+## EC2 Stop and Termination Protection
+
+EC2 provides resource-level safeguards against accidental lifecycle operations.
+They are attributes of the instance rather than separate infrastructure.
+
+| Attribute | Purpose |
+|---|---|
+| `DisableApiStop` | Controls API stop protection. |
+| `DisableApiTermination` | Controls API termination protection. |
+
+| Operation through supported EC2 management interfaces | Stop protection | Termination protection |
+|---|---|---|
+| Stop | Blocked | Allowed |
+| Start | Allowed | Allowed |
+| Reboot | Allowed | Allowed |
+| Terminate | Blocked | Blocked |
+
+Stop protection can block API-based termination without automatically enabling the
+separate termination protection attribute. Console settings modify underlying EC2
+resource attributes.
+
+Stop protection does not prevent operating system initiated shutdowns, AWS
+scheduled stop events, underlying infrastructure failures or every Auto Scaling
+termination scenario. It is an operational safeguard, not a high-availability
+mechanism, and it does not reduce compute cost while the instance runs.
+
+Terraform exposes related arguments such as `disable_api_stop` and
+`disable_api_termination`. These are supplementary references and should be
+verified against the official provider documentation.
+
+### Operational safety
+
+Guardrails reduce the chance that a momentary administrative mistake causes an
+outage. They work best when layered with other controls:
+
+- Approved maintenance windows.
+- Least-privilege IAM permissions.
+- Resource-level protections.
+- Auditability and change records.
+- Monitoring and automated recovery.
+- Backups and tested restore procedures.
+
+Defence in depth means no single control is relied upon exclusively.
+
+Related assignment: [AWS Day 08 — Enable EC2 Stop Protection](../aws/day-08/README.md),
+[AWS Day 07 — EC2 Instance Right-Sizing](../aws/day-07/README.md).
+
 ## Load Balancing and Auto Scaling
 
 _To be populated as assignments are completed._

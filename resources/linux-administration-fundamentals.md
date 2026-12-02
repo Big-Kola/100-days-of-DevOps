@@ -179,3 +179,69 @@ Related assignments: [Day 03](../linux-devops/day-03/README.md),
   maintenance windows rather than rebooting a server without authorisation.
 
 Related assignment: [Day 05](../linux-devops/day-05/README.md).
+
+## PATH, Executables and Symbolic Links
+
+The shell resolves a command name by searching the directories listed in the
+`PATH` environment variable from left to right.
+
+```text
+/usr/local/bin:/usr/bin:/bin
+```
+
+If an executable's directory is absent from `PATH`, the command cannot be found by
+name even though the file exists. An absolute path such as `/usr/local/bin/ansible`
+bypasses this search.
+
+| Directory | Purpose |
+|---|---|
+| `/usr/bin` | Standard system executable directory. |
+| `/usr/local/bin` | Locally installed executable programs. |
+| `/usr/local/lib` | Locally installed libraries. |
+| `~/.local/bin` | User-specific executable directory. |
+| `/bin` | Essential executable directory or merged-system alias. |
+| `/etc/profile.d` | System-wide shell startup configuration scripts. |
+| `site-packages` | Installed Python modules and packages. |
+
+Python modules are imported by the interpreter, while executable scripts are
+resolved by the shell. A package installation can therefore place code and command
+wrappers in different directories.
+
+`PATH` changes can be temporary for the current shell or persistent through shell
+startup files. Changing one user's `.bashrc` does not configure every user, and
+profile-based changes may not apply to every non-login shell or execution
+environment. Root's login environment can also differ from an ordinary user's
+environment.
+
+A symbolic link is a filesystem entry that points to another path. It can make an
+existing executable discoverable through a standard directory without duplicating
+it.
+
+| Symbolic link | Hard link |
+|---|---|
+| References another filesystem path. | References the same underlying inode. |
+| Can cross filesystems. | Generally cannot cross filesystems. |
+| Can become broken if the target disappears. | Can retain access after another filename is removed. |
+
+Replacing links with `ln -sf` can overwrite existing destination entries. Inspect
+existing files, package ownership and permissions before creating or forcing links
+on production systems.
+
+```text
+Package installed
+       ↓
+Executable available
+       ↓
+Executable permissions permit access
+       ↓
+Executable directory discoverable through PATH
+       ↓
+User can execute command
+```
+
+The ability to execute a tool is also separate from the authorisation to perform
+remote administrative actions. SSH credentials, remote user permissions, sudo
+policy and file permissions still apply.
+
+Related assignments: [Day 08](../linux-devops/day-08/README.md),
+[Day 07](../linux-devops/day-07/README.md).

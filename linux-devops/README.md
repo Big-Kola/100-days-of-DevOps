@@ -14,6 +14,7 @@ of DevOps challenge and related KodeKloud Engineer tasks.
 | [05](day-05/README.md) | SELinux Installation and Configuration | SELinux, MAC, package management | Verified |
 | [06](day-06/README.md) | Cron Job Scheduling Across Application Servers | Cron, systemd, package management | Implemented |
 | [07](day-07/README.md) | Passwordless SSH Authentication from a Jump Host | SSH keys, ED25519, public key authentication | Implemented |
+| [08](day-08/README.md) | System-Wide Ansible Installation | Ansible, pip3, version pinning, PATH, symbolic links | Verified |
 
 Status meanings:
 
@@ -31,11 +32,14 @@ Typical topics in this track include:
 - Systemd service management.
 - Storage, cron and process management.
 - Basic networking and troubleshooting.
+- Python package management and system-wide command accessibility.
+- Configuration management with Ansible.
 
 ## Reference Material
 
 - [Linux Command Reference](../resources/linux-command-reference.md)
 - [Linux Administration Fundamentals](../resources/linux-administration-fundamentals.md)
+- [Ansible Fundamentals](../resources/ansible-fundamentals.md)
 
 ## Notes
 

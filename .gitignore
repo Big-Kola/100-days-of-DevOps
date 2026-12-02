@@ -31,6 +31,12 @@ terraform.tfvars.json
 # Keep the dependency lock file tracked
 !.terraform.lock.hcl
 
+# Kubernetes
+.kube/
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+
 # Shell / editor / OS
 .bash_profile
 .DS_Store

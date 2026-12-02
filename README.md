@@ -27,6 +27,7 @@ solution, and the engineering concepts I learned along the way.
 | 100 Days of DevOps | The core daily challenge covering Linux, Git, containers, CI/CD, Kubernetes and more. | [linux-devops/README.md](linux-devops/README.md) |
 | Amazon Web Services | EC2, VPC, S3, IAM, RDS and related cloud services. | [aws/README.md](aws/README.md) |
 | Terraform and IaC | Providers, resources, variables, state and modules. | [terraform/README.md](terraform/README.md) |
+| Kubernetes | Pods, manifests, workloads and container orchestration. | [kubernetes/README.md](kubernetes/README.md) |
 | Artificial Intelligence and Python Automation | Python scripting, APIs and AI-assisted automation. | [ai/README.md](ai/README.md) |
 | MLOps | Machine learning operations and deployment workflows. | [mlops/README.md](mlops/README.md) |
 
@@ -46,6 +47,7 @@ tables indicate that no assignments have been documented yet.
 | [05](linux-devops/day-05/README.md) | SELinux Installation and Configuration | SELinux, MAC, package management | Verified |
 | [06](linux-devops/day-06/README.md) | Cron Job Scheduling Across Application Servers | Cron, systemd, package management | Implemented |
 | [07](linux-devops/day-07/README.md) | Passwordless SSH Authentication from a Jump Host | SSH keys, ED25519, public key authentication | Implemented |
+| [08](linux-devops/day-08/README.md) | System-Wide Ansible Installation | Ansible, pip3, version pinning, PATH, symbolic links | Verified |
 
 ### AWS
 
@@ -54,6 +56,7 @@ tables indicate that no assignments have been documented yet.
 | [05](aws/day-05/README.md) | Create an EBS Volume | EBS, gp3, block storage, IOPS | Implemented |
 | [06](aws/day-06/README.md) | EC2 Instance Provisioning | EC2, AMIs, key pairs, security groups, EBS | Implemented |
 | [07](aws/day-07/README.md) | EC2 Instance Right-Sizing | EC2, vertical scaling, CPU credits, FinOps | Verified |
+| [08](aws/day-08/README.md) | Enable EC2 Stop Protection | EC2 guardrails, lifecycle protection, defence in depth | Verified |
 
 ### Terraform
 
@@ -63,6 +66,12 @@ tables indicate that no assignments have been documented yet.
 | [04](terraform/day-04/README.md) | Create a VPC with a Specified CIDR Block | VPC, specified CIDR, plan attributes, state | Verified |
 | [06](terraform/day-06/README.md) | Dual-Stack VPC with Amazon-Provided IPv6 | IPv6, dual-stack VPC, arguments and attributes, state | Verified |
 | [07](terraform/day-07/README.md) | EC2 Provisioning with an RSA Key Pair | Resource relationships, key pairs, implicit dependencies, state security | Implemented |
+
+### Kubernetes
+
+| Day | Assignment | Main concepts | Status |
+|---|---|---|---|
+| [01](kubernetes/day-01/README.md) | Declarative Pod Creation | Pods, YAML manifests, labels, `kubectl apply`, readiness | Verified |
 
 ### AI and Python Automation
 
@@ -96,6 +105,11 @@ Tools and concepts covered so far include:
 - SSH key-based authentication, ED25519 key generation and non-interactive access.
 - EC2 right-sizing, vertical scaling, CPU credits and FinOps cost awareness.
 - Interconnected Terraform resources, implicit dependencies and state security.
+- Ansible installation, Python package management and version pinning.
+- Linux `PATH` resolution, symbolic links and system-wide command accessibility.
+- EC2 stop protection, lifecycle guardrails and defence in depth.
+- Kubernetes Pods, declarative YAML manifests, labels and `kubectl`.
+- Container images, registries, tags and readiness verification.
 
 Python, AI services and MLOps tooling are added as those tracks progress.
 
@@ -109,6 +123,7 @@ Python, AI services and MLOps tooling are added as those tracks progress.
 ├── linux-devops/     # Linux, system administration and the 100 Days challenge
 ├── aws/              # AWS console and CLI assignments
 ├── terraform/        # Infrastructure as Code assignments
+├── kubernetes/       # Container orchestration assignments
 ├── ai/               # Python automation and AI assignments
 ├── mlops/            # MLOps assignments
 └── resources/        # Cumulative technical reference notes
@@ -128,4 +143,6 @@ full conventions are recorded in [AGENTS.md](AGENTS.md).
 - [Networking Fundamentals](resources/networking-fundamentals.md)
 - [AWS Fundamentals](resources/aws-fundamentals.md)
 - [Terraform Fundamentals](resources/terraform-fundamentals.md)
+- [Ansible Fundamentals](resources/ansible-fundamentals.md)
+- [Kubernetes Fundamentals](resources/kubernetes-fundamentals.md)
 - [Python and AI Fundamentals](resources/python-and-ai-fundamentals.md)
