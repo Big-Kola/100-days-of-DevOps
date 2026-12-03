@@ -116,6 +116,20 @@ it is a supplementary example.
 | `systemctl is-enabled` | Checks whether a service is configured to start at boot. | Day 06 |
 | `journalctl -u crond --no-pager -n 30` | Displays the latest 30 journal entries for the crond unit. | Day 06 |
 
+## Service Diagnostics and Database Verification
+
+| Command | Purpose | Source |
+|---|---|---|
+| `systemctl status mariadb` | Displays MariaDB unit state and recent diagnostic information. | Day 09 |
+| `systemctl status mariadb --no-pager` | Displays detailed service status without opening a pager. | Day 09 |
+| `systemctl start mariadb` | Starts the MariaDB service immediately. | Day 09 |
+| `systemctl enable mariadb` | Creates boot-time relationships for the MariaDB service. | Day 09 |
+| `journalctl -u mariadb -n 50 --no-pager` | Shows the latest 50 MariaDB journal entries without a pager. | Day 09 |
+| `sudo ls -ld /var/lib/mysql` | Displays ownership and permissions for the database directory itself. | Day 09 |
+| `sudo chown mysql:mysql /var/lib/mysql` | Changes the directory owner and group to `mysql` without recursion. | Day 09 |
+| `sudo ss -tlnp \| grep ':3306'` | Shows TCP listening sockets and filters the MariaDB port. | Day 09 |
+| `sudo mariadb -e "SELECT 1;"` | Executes a lightweight read-only SQL verification query. | Day 09 |
+
 ## Shell Output Redirection and File Inspection
 
 | Command | Purpose | Source |
@@ -135,6 +149,9 @@ it is a supplementary example.
 | `chmod a+x` | Grants execute permission to all categories without read permission. | Day 04 comparison |
 | `chmod 750` | Sets owner `rwx`, group `r-x`, others no access. | Reference |
 | `chmod 600` | Sets owner read and write, with no group or other access. | Reference |
+| `chown` | Changes file or directory ownership. | Day 09 |
+| `chown -R` | Changes ownership recursively across a directory tree. | Reference; use only with evidence |
+| `chgrp` | Changes group ownership without changing the owner. | Reference |
 
 > Commands marked **Reference** are supplementary revision examples and were not
 > executed during these assignments.

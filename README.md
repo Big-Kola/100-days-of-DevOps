@@ -48,6 +48,7 @@ tables indicate that no assignments have been documented yet.
 | [06](linux-devops/day-06/README.md) | Cron Job Scheduling Across Application Servers | Cron, systemd, package management | Implemented |
 | [07](linux-devops/day-07/README.md) | Passwordless SSH Authentication from a Jump Host | SSH keys, ED25519, public key authentication | Implemented |
 | [08](linux-devops/day-08/README.md) | System-Wide Ansible Installation | Ansible, pip3, version pinning, PATH, symbolic links | Verified |
+| [09](linux-devops/day-09/README.md) | MariaDB Service Troubleshooting and Recovery | systemd diagnostics, ownership, sockets, SQL verification | Verified |
 
 ### AWS
 
@@ -57,6 +58,7 @@ tables indicate that no assignments have been documented yet.
 | [06](aws/day-06/README.md) | EC2 Instance Provisioning | EC2, AMIs, key pairs, security groups, EBS | Implemented |
 | [07](aws/day-07/README.md) | EC2 Instance Right-Sizing | EC2, vertical scaling, CPU credits, FinOps | Verified |
 | [08](aws/day-08/README.md) | Enable EC2 Stop Protection | EC2 guardrails, lifecycle protection, defence in depth | Verified |
+| [09](aws/day-09/README.md) | Enable EC2 Termination Protection | EC2 guardrails, `DisableApiTermination`, EBS lifecycle | Verified |
 
 ### Terraform
 
@@ -66,6 +68,7 @@ tables indicate that no assignments have been documented yet.
 | [04](terraform/day-04/README.md) | Create a VPC with a Specified CIDR Block | VPC, specified CIDR, plan attributes, state | Verified |
 | [06](terraform/day-06/README.md) | Dual-Stack VPC with Amazon-Provided IPv6 | IPv6, dual-stack VPC, arguments and attributes, state | Verified |
 | [07](terraform/day-07/README.md) | EC2 Provisioning with an RSA Key Pair | Resource relationships, key pairs, implicit dependencies, state security | Implemented |
+| [08](terraform/day-08/README.md) | Create an AMI from an Existing EC2 Instance | Data sources, AMIs, EBS snapshots, state verification | Verified |
 
 ### Kubernetes
 
@@ -107,11 +110,35 @@ Tools and concepts covered so far include:
 - Interconnected Terraform resources, implicit dependencies and state security.
 - Ansible installation, Python package management and version pinning.
 - Linux `PATH` resolution, symbolic links and system-wide command accessibility.
-- EC2 stop protection, lifecycle guardrails and defence in depth.
+- EC2 stop protection and termination protection, lifecycle guardrails and defence in depth.
+- MariaDB service recovery, systemd preparation stages and SQL verification.
+- Filesystem ownership diagnosis, TCP socket inspection and minimal remediation.
+- Terraform data sources, existing infrastructure discovery and AMI creation.
+- AWS CLI verification and JMESPath query filtering.
 - Kubernetes Pods, declarative YAML manifests, labels and `kubectl`.
 - Container images, registries, tags and readiness verification.
 
 Python, AI services and MLOps tooling are added as those tracks progress.
+
+## Cross-Assignment Learning
+
+Today's assignments demonstrate three complementary operational capabilities:
+
+| Learning track | Engineering responsibility |
+|---|---|
+| Linux | Diagnose and restore an unavailable database service. |
+| AWS | Prevent accidental infrastructure deletion. |
+| Terraform | Create reusable machine images from existing infrastructure. |
+
+1. Troubleshooting and recovery.
+2. Infrastructure protection.
+3. Repeatable provisioning.
+
+These capabilities support operational reliability, infrastructure resilience,
+preventive controls, disaster recovery, configuration management, Infrastructure
+as Code and defence in depth. The AWS and Terraform labs were separate training
+environments; they did not operate on the same EC2 instance, and the generated AMI
+does not contain the MariaDB environment from the Linux assignment.
 
 ## Repository Structure
 

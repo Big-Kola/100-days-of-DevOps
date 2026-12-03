@@ -15,6 +15,7 @@ of DevOps challenge and related KodeKloud Engineer tasks.
 | [06](day-06/README.md) | Cron Job Scheduling Across Application Servers | Cron, systemd, package management | Implemented |
 | [07](day-07/README.md) | Passwordless SSH Authentication from a Jump Host | SSH keys, ED25519, public key authentication | Implemented |
 | [08](day-08/README.md) | System-Wide Ansible Installation | Ansible, pip3, version pinning, PATH, symbolic links | Verified |
+| [09](day-09/README.md) | MariaDB Service Troubleshooting and Recovery | systemd diagnostics, ownership, sockets, SQL verification | Verified |
 
 Status meanings:
 
@@ -29,9 +30,11 @@ Typical topics in this track include:
 - User and group management.
 - File ownership and permissions.
 - SSH access and hardening.
-- Systemd service management.
+- Systemd service management, preparation stages and diagnostics.
+- Database service administration and incident recovery.
 - Storage, cron and process management.
-- Basic networking and troubleshooting.
+- Basic networking, socket inspection and troubleshooting.
+- Filesystem ownership and permission analysis.
 - Python package management and system-wide command accessibility.
 - Configuration management with Ansible.
 

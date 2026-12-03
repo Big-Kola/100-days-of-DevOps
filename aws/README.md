@@ -11,6 +11,7 @@ the AWS CLI or Terraform where applicable.
 | [06](day-06/README.md) | EC2 Instance Provisioning | EC2, AMIs, key pairs, security groups, EBS | Implemented |
 | [07](day-07/README.md) | EC2 Instance Right-Sizing | EC2, vertical scaling, CPU credits, FinOps | Verified |
 | [08](day-08/README.md) | Enable EC2 Stop Protection | EC2 guardrails, lifecycle protection, defence in depth | Verified |
+| [09](day-09/README.md) | Enable EC2 Termination Protection | EC2 guardrails, `DisableApiTermination`, EBS lifecycle | Verified |
 
 ## Scope
 
@@ -22,7 +23,8 @@ Typical topics in this track include:
 - S3 buckets, policies and versioning.
 - RDS, load balancing and auto scaling.
 - CloudWatch monitoring and basic cost awareness.
-- EC2 lifecycle protection and infrastructure operational safeguards.
+- EC2 stop and termination protection, lifecycle safeguards and EBS lifecycle.
+- Amazon Machine Images, snapshots and disaster recovery fundamentals.
 
 ## Notes
 

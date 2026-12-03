@@ -298,6 +298,69 @@ preferred in specific VPCs. `aws_security_group` creates a group,
 `aws_default_security_group` adopts a VPC's existing default group, and
 `data "aws_security_group"` only reads an existing group.
 
+### AMIs, Data Sources and State Ownership
+
+A data source can discover an existing EC2 instance and supply its identifier to
+an AMI resource:
+
+```hcl
+data "aws_instance" "ec2" {
+  filter {
+    name   = "tag:Name"
+    values = ["xfusion-ec2"]
+  }
+}
+
+resource "aws_ami_from_instance" "xfusion-ec2-ami" {
+  name               = "xfusion-ec2-ami"
+  source_instance_id = data.aws_instance.ec2.id
+}
+```
+
+`aws_ami_from_instance` creates an AMI from an existing instance. The AMI
+registration `name`, the optional `tags.Name` metadata and the Terraform local
+identifier are different concepts even when they share a value.
+
+The filter name identifies the AWS property being searched and the values list
+identifies acceptable matches. A `Name` tag is not necessarily unique, so
+additional filters may be required.
+
+State ownership is a critical safety consideration. A data source only reads
+information. If an instance is already managed in state, removing its `resource`
+block can cause Terraform to plan its destruction. Replacing a managed resource
+with a data source is therefore appropriate only when the instance is not managed
+by that configuration or the relationship has been deliberately and safely
+addressed. Always review the plan for unintended destruction.
+
+When an instance is already represented by a managed resource, referencing its ID
+directly is an alternative:
+
+```hcl
+source_instance_id = aws_instance.ec2.id
+```
+
+This is a conceptual alternative, not the configuration used in the AMI
+assignment.
+
+### AWS CLI Verification and JMESPath
+
+Terraform state records what Terraform knows about a managed resource. It may not
+expose every live service property. An AWS CLI query can verify operational state
+directly:
+
+```bash
+aws ec2 describe-images \
+  --image-ids <created-ami-id> \
+  --region us-east-1 \
+  --query 'Images[0].State' \
+  --output text
+```
+
+`Images[0].State` uses JMESPath to select the `State` property from the first
+image in the returned collection. A result of `available` confirms that the AMI is
+ready for use. State inspection and live API verification answer different
+questions and are complementary.
+
 ### Multiple Providers and Generated Key Material
 
 A configuration can use several providers. The EC2 key pair example uses
@@ -331,3 +394,4 @@ _To be populated as assignments are completed._
 - [Terraform Day 04 — Create a VPC with a Specified CIDR Block](../terraform/day-04/README.md)
 - [Terraform Day 06 — Dual-Stack VPC with Amazon-Provided IPv6](../terraform/day-06/README.md)
 - [Terraform Day 07 — EC2 Provisioning with an RSA Key Pair](../terraform/day-07/README.md)
+- [Terraform Day 08 — Create an AMI from an Existing EC2 Instance](../terraform/day-08/README.md)

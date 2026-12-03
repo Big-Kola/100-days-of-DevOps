@@ -126,7 +126,46 @@ are also required.
 
 ## Ports and Protocols
 
-_To be populated as assignments are completed._
+An IP address identifies a network interface, while a TCP or UDP port identifies a
+service endpoint on that interface. A listening socket waits for connection
+attempts; an established connection represents an active conversation. A file
+descriptor is the process-level handle for an open socket.
+
+| Service | Default port |
+|---|---:|
+| SSH | 22 |
+| HTTP | 80 |
+| HTTPS | 443 |
+| MariaDB/MySQL | 3306 |
+| PostgreSQL | 5432 |
+
+The building analogy is useful: the IP address is the building address and the
+port is the door or office number. Reaching the building does not prove that the
+correct office is open.
+
+### Socket inspection
+
+`ss -tlnp` displays TCP listening sockets, numerical addresses and associated
+process information where permitted. `netstat` is an older alternative; `ss` is
+generally preferred on current Linux systems.
+
+Checking the owning process is more informative than checking only whether a port
+number appears. Another process could bind the port without providing the expected
+service.
+
+| Bind address | Meaning |
+|---|---|
+| `127.0.0.1` | IPv4 loopback interface. |
+| `0.0.0.0` | All available IPv4 interfaces. |
+| Specific private IP | Selected interface address. |
+| `::` | IPv6 wildcard address. |
+| `*` | Wildcard representation that depends on the displayed socket. |
+
+Listening on a wildcard address does not automatically permit unrestricted remote
+access. Routing, firewall policy, security groups, authentication and
+authorisation still apply.
+
+Related assignment: [Linux Day 09 — MariaDB Service Troubleshooting and Recovery](../linux-devops/day-09/README.md).
 
 ## Network Segmentation
 

@@ -11,6 +11,7 @@ state management and AWS provisioning.
 | [04](day-04/README.md) | Create a VPC with a Specified CIDR Block | VPC, specified CIDR, plan attributes, state | Verified |
 | [06](day-06/README.md) | Dual-Stack VPC with Amazon-Provided IPv6 | IPv6, dual-stack VPC, arguments and attributes, state | Verified |
 | [07](day-07/README.md) | EC2 Provisioning with an RSA Key Pair | Resource relationships, key pairs, implicit dependencies, state security | Implemented |
+| [08](day-08/README.md) | Create an AMI from an Existing EC2 Instance | Data sources, AMIs, EBS snapshots, state verification | Verified |
 
 ## Scope
 
@@ -24,6 +25,8 @@ Typical topics in this track include:
 - Modules and reusable configuration.
 - IPv4 and IPv6 CIDR planning, including dual-stack VPCs.
 - Provisioning AWS infrastructure with Terraform.
+- Existing infrastructure discovery with data sources.
+- Machine image creation, snapshot awareness and state verification.
 
 ## Notes
 

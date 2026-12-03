@@ -195,6 +195,19 @@ scheduled stop events, underlying infrastructure failures or every Auto Scaling
 termination scenario. It is an operational safeguard, not a high-availability
 mechanism, and it does not reduce compute cost while the instance runs.
 
+Termination protection controls accidental deletion through supported AWS
+management interfaces. It is separate from stop protection. Auto Scaling
+termination, operating-system shutdown behaviour configured to terminate, and
+other service-managed lifecycle operations can require separate consideration.
+Termination protection is not an absolute guarantee that an instance can never be
+deleted.
+
+Both protection attributes can normally be changed while an eligible instance is
+running. They are management configuration rather than virtual hardware, so they
+do not require the stop/start workflow used for an instance type change. Stop
+protection does not prevent a normal stop, and termination protection does not
+prevent the stop required for resizing.
+
 Terraform exposes related arguments such as `disable_api_stop` and
 `disable_api_termination`. These are supplementary references and should be
 verified against the official provider documentation.
@@ -213,8 +226,44 @@ outage. They work best when layered with other controls:
 
 Defence in depth means no single control is relied upon exclusively.
 
-Related assignment: [AWS Day 08 — Enable EC2 Stop Protection](../aws/day-08/README.md),
-[AWS Day 07 — EC2 Instance Right-Sizing](../aws/day-07/README.md).
+### Lifecycle protection and EBS
+
+Termination protection is distinct from the EBS `DeleteOnTermination` setting.
+The former rejects certain instance termination requests; the latter controls
+whether an associated EBS volume is deleted when termination does occur. Root and
+data volumes can have different lifecycle requirements.
+
+Protection prevents certain mistakes. Backups and snapshots enable recovery. High
+availability reduces disruption. These mechanisms are complementary rather than
+interchangeable.
+
+### AMIs and EBS snapshots
+
+An Amazon Machine Image is a reusable machine image from which EC2 instances can
+be launched. An EBS-backed AMI generally references one or more EBS snapshots that
+capture volume data, together with launch metadata such as architecture and root
+device mapping.
+
+| AMI | EBS snapshot |
+|---|---|
+| Used to launch instances. | Point-in-time representation of volume data. |
+| Contains launch-related metadata. | Represents volume contents. |
+| Can reference one or more snapshots. | Can support creation of volumes. |
+| Supports machine recreation. | Supports storage recovery. |
+
+Creating an AMI from an existing instance consumes an instance identifier; the
+reverse operation, launching an instance, consumes an AMI identifier. AMI IDs are
+region-specific. An AMI does not preserve live RAM contents or running process
+state as an ordinary machine image.
+
+Snapshot retention and AMI deregistration are separate lifecycle concerns. A
+complete recovery strategy may combine termination protection, AMIs, EBS
+snapshots and application-aware backups.
+
+Related assignments: [AWS Day 08 — Enable EC2 Stop Protection](../aws/day-08/README.md),
+[AWS Day 09 — Enable EC2 Termination Protection](../aws/day-09/README.md),
+[AWS Day 07 — EC2 Instance Right-Sizing](../aws/day-07/README.md),
+[Terraform Day 08 — Create an AMI from an Existing EC2 Instance](../terraform/day-08/README.md).
 
 ## Load Balancing and Auto Scaling
 

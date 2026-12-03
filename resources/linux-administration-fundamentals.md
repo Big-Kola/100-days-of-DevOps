@@ -136,7 +136,8 @@ Related assignments: [Day 06](../linux-devops/day-06/README.md).
 Related assignments: [Day 03](../linux-devops/day-03/README.md),
 [Day 04](../linux-devops/day-04/README.md),
 [Day 06](../linux-devops/day-06/README.md),
-[Day 07](../linux-devops/day-07/README.md).
+[Day 07](../linux-devops/day-07/README.md),
+[Day 09](../linux-devops/day-09/README.md).
 
 ## SELinux and Mandatory Access Control
 
@@ -179,6 +180,108 @@ Related assignments: [Day 03](../linux-devops/day-03/README.md),
   maintenance windows rather than rebooting a server without authorisation.
 
 Related assignment: [Day 05](../linux-devops/day-05/README.md).
+
+## MariaDB, systemd Diagnostics and Incident Recovery
+
+MariaDB is a relational database management system. Applications connect to the
+MariaDB service, send SQL statements and receive results. The `mariadbd` process
+is the database daemon; `/var/lib/mysql` is the usual data directory and the
+`mysql` account is the dedicated service identity.
+
+| Concept | Meaning |
+|---|---|
+| Database | Organised collection of persistent information. |
+| DBMS | Software that manages stored information. |
+| RDBMS | Relational database management system. |
+| SQL | Structured Query Language used to define and query relational data. |
+| Database server | Host providing the database service. |
+| Database client | Application or utility that communicates with the database. |
+
+A database service can be running while the application is still unable to use it.
+Connectivity should be checked in layers: service state, process, listening
+socket, network reachability, authentication, authorisation and application
+behaviour. A successful local `SELECT 1;` proves that the engine can accept a
+client connection and execute a statement; it does not prove that the application's
+database, credentials or remote path are correct.
+
+### systemd service diagnostics
+
+- `systemctl status <unit>` reports the unit's loaded state, active state, main
+  process and recent log lines.
+- `systemctl is-active <unit>` reports runtime activity.
+- `systemctl is-enabled <unit>` reports boot-time enablement.
+- `journalctl -u <unit> -n 50 --no-pager` shows the latest 50 journal entries for
+  the unit without opening a pager.
+- A journal result of `-- No entries --` means no matching entries were available
+  in the queried scope. It does not by itself explain why a service is down.
+- Runtime state and enablement are separate. A service can be running but
+  disabled, or enabled but inactive.
+- States include active, inactive, failed, activating, deactivating and loaded.
+  Enablement states include enabled, disabled and preset.
+
+### Preparation stages and exit status
+
+Service units can run commands before the main process:
+
+| Directive | Responsibility |
+|---|---|
+| `ExecStartPre` | Preparation before the main service starts. |
+| `ExecStart` | Launches the main service process. |
+| `ExecStartPost` | Additional operations after startup. |
+| `MainPID` | Identifies the main process. |
+
+A failing preparation command can prevent the main daemon from starting. An exit
+status of zero normally indicates success; a non-zero status generally indicates
+failure or an application-defined condition. MariaDB uses preparation stages for
+socket checking, data-directory preparation and post-start upgrade checks.
+
+### Ownership, permissions and minimal remediation
+
+Linux evaluates owner, group and other permission classes. For a directory, read
+allows entries to be listed, write allows entries to be created or removed, and
+execute allows traversal. Mode `755` is `rwx r-x r-x`.
+
+`chown` changes ownership, `chmod` changes permission bits and `chgrp` changes
+group ownership. A directory owned by `root:mysql` with mode `755` does not give
+the `mysql` service account write access through the group class. Changing the
+owner to `mysql:mysql` allows the existing owner `rwx` bits to apply, without
+changing the mode.
+
+Prefer a targeted change such as `chown mysql:mysql /var/lib/mysql` when only that
+directory is implicated. Recursive changes affect every file and subdirectory and
+should be justified by evidence. Broad workarounds such as `chmod 777` increase
+exposure and are not equivalent to correcting ownership.
+
+### Sockets and SQL verification
+
+`ss -tlnp` displays TCP listening sockets with numerical addresses and process
+information where permitted. A line such as `LISTEN 0 80 *:3306 *:*` describes a
+listener, its queue values and its address. The process name and PID should match
+the expected service. A wildcard bind address does not prove unrestricted remote
+access because routing, firewalls, authentication and authorisation still apply.
+
+| Service | Default port |
+|---|---:|
+| SSH | 22 |
+| HTTP | 80 |
+| HTTPS | 443 |
+| MariaDB/MySQL | 3306 |
+| PostgreSQL | 5432 |
+
+`mariadb -e "SELECT 1;"` is a lightweight read-only verification query. It avoids
+reading or modifying application tables while exercising connection handling,
+parsing and result generation.
+
+### Incident reasoning
+
+Distinguish the symptom (the application cannot connect), the affected component
+(MariaDB), the diagnostic evidence (failed preparation and directory ownership),
+the actionable cause (incorrect ownership), the corrective action, restoration and
+preventive configuration. Do not invent the original cause of an ownership change
+or claim end-to-end application recovery when only local service verification was
+performed.
+
+Related assignment: [Day 09](../linux-devops/day-09/README.md).
 
 ## PATH, Executables and Symbolic Links
 
