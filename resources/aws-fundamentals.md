@@ -34,6 +34,51 @@ optional authentication material.
 
 Related assignment: [AWS Day 06 — EC2 Instance Provisioning](../aws/day-06/README.md).
 
+## Elastic IP Addresses and Public Addressing
+
+An Elastic IP address is a static public IPv4 address allocated to an AWS account
+for use with resources in a region. It can be associated with an EC2 instance or a
+network interface and reassociated when required.
+
+| Operation | Meaning |
+|---|---|
+| Allocate | Reserve an Elastic IP for the account. |
+| Associate | Map the address to an instance or network interface. |
+| Disassociate | Remove the mapping while retaining the allocation. |
+| Reassociate | Move the mapping to another resource. |
+| Release | Return the allocation to AWS. |
+
+An **allocation ID** identifies the address allocation. An **association ID**
+identifies a particular mapping between the address and a resource. Confusing the
+two can produce errors such as `InvalidAllocationID.NotFound`, which means the
+referenced allocation is not available.
+
+An automatically assigned public IPv4 address is not an Elastic IP. The automatic
+address is normally released on stop and may change on the next start. A reboot
+does not normally change it. An associated Elastic IP remains stable across stop
+and start and can be moved between resources.
+
+An Elastic IP is associated at the network-interface layer. The instance keeps its
+private IPv4 address, and AWS translates between the public and private addresses
+for internet traffic.
+
+An Elastic IP provides addressing, not connectivity. Reachability also requires an
+attached internet gateway, a route to that gateway, security group and network ACL
+rules, an operating system firewall that permits the traffic and an application
+listening on the expected port.
+
+A fixed public address is not a high-availability design. Resilient workloads use
+multiple instances, health checks, load balancing and data replication. An Elastic
+IP can support a stable endpoint or a failover pattern, but it does not remove a
+single point of failure by itself.
+
+Public IPv4 addresses can incur charges, including in some cases when an Elastic
+IP is allocated but not associated with a running resource. Unused allocations
+should be reviewed, tagged and released. Current pricing and rules should be
+checked against official AWS documentation.
+
+Related assignment: [AWS Day 10 — Elastic IP Allocation and Association](../aws/day-10/README.md).
+
 ## EC2 Right-Sizing and Lifecycle
 
 Right-sizing matches provisioned capacity to actual workload requirements. It can

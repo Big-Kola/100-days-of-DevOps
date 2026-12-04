@@ -16,6 +16,7 @@ of DevOps challenge and related KodeKloud Engineer tasks.
 | [07](day-07/README.md) | Passwordless SSH Authentication from a Jump Host | SSH keys, ED25519, public key authentication | Implemented |
 | [08](day-08/README.md) | System-Wide Ansible Installation | Ansible, pip3, version pinning, PATH, symbolic links | Verified |
 | [09](day-09/README.md) | MariaDB Service Troubleshooting and Recovery | systemd diagnostics, ownership, sockets, SQL verification | Verified |
+| [10](day-10/README.md) | Automated Website Backup and Remote Storage | Bash automation, ZIP archives, ED25519 SSH, SCP, SHA-256 integrity | Verified |
 
 Status meanings:
 
@@ -37,6 +38,9 @@ Typical topics in this track include:
 - Filesystem ownership and permission analysis.
 - Python package management and system-wide command accessibility.
 - Configuration management with Ansible.
+- Backup automation, archive creation, secure remote transfer and integrity
+  verification.
+- SSH public-key authentication for unattended automation.
 
 ## Reference Material
 

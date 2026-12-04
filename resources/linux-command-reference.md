@@ -9,7 +9,7 @@ it is a supplementary example.
 | Command | Purpose | Source |
 |---|---|---|
 | `ssh username@hostname` | Establishes a secure remote connection. | Days 01–07 |
-| `ssh -o BatchMode=yes user@host command` | Runs a remote command while disabling interactive authentication prompts. | Day 07 reference |
+| `ssh -o BatchMode=yes user@host command` | Runs a remote command while disabling interactive authentication prompts. | Days 07 and 10 |
 | `hostname` | Displays the current system hostname. | Day 01 |
 | `whoami` | Displays the current effective username. | Day 01 |
 | `exit` | Terminates the current shell or SSH session. | Days 03 and 07 |
@@ -18,9 +18,9 @@ it is a supplementary example.
 
 | Command | Purpose | Source |
 |---|---|---|
-| `ssh-keygen -t ed25519` | Generates an ED25519 public/private key pair. | Day 07 |
-| `ssh-copy-id user@host` | Installs the local public key in a remote account's `authorized_keys`. | Day 07 |
-| `ls -la ~/.ssh/` | Lists the user's SSH directory, including hidden entries and permissions. | Day 07 |
+| `ssh-keygen -t ed25519` | Generates an ED25519 public/private key pair. | Days 07 and 10 |
+| `ssh-copy-id user@host` | Installs the local public key in a remote account's `authorized_keys`. | Days 07 and 10 |
+| `ls -la ~/.ssh/` | Lists the user's SSH directory, including hidden entries and permissions. | Days 07 and 10 |
 
 ## Filesystem Navigation and Inspection
 
@@ -140,6 +140,22 @@ it is a supplementary example.
 | `stat /tmp/cron_text` | Displays detailed file metadata, including modification time. | Reference |
 | `ls -l /tmp/cron_text` | Displays file permissions, ownership, size and modification time. | Reference |
 
+## Backup, Archives and Integrity
+
+| Command | Purpose | Source |
+|---|---|---|
+| `rpm -q zip` | Queries whether the ZIP package is installed. | Day 10 |
+| `zip -r archive.zip directory/` | Creates a ZIP archive recursively. | Day 10 |
+| `scp -o BatchMode=yes file user@host:/path/` | Copies a file over SSH without interactive prompts. | Day 10 |
+| `bash -n script.sh` | Checks Bash syntax without executing the script. | Day 10 |
+| `sha256sum file` | Computes a SHA-256 digest for integrity verification. | Day 10 |
+| `ls -lh file` | Displays a human-readable long listing. | Day 10 |
+| `ls -ld directory` | Displays the directory itself rather than its contents. | Day 10 |
+
+> `scp` uses SSH for authentication and transport. The `-o BatchMode=yes` option
+> prevents password and host-key prompts, so unattended jobs require prior key
+> authentication and host-key trust.
+
 ## Permissions
 
 | Command | Purpose | Source |
@@ -147,6 +163,7 @@ it is a supplementary example.
 | `chmod` | Modifies file permissions. | Day 04 |
 | `chmod a+rx` | Grants read and execute permissions to owner, group and others. | Day 04 |
 | `chmod a+x` | Grants execute permission to all categories without read permission. | Day 04 comparison |
+| `chmod 755` | Sets owner `rwx`, group `r-x`, others `r-x`. | Day 10 |
 | `chmod 750` | Sets owner `rwx`, group `r-x`, others no access. | Reference |
 | `chmod 600` | Sets owner read and write, with no group or other access. | Reference |
 | `chown` | Changes file or directory ownership. | Day 09 |

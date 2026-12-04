@@ -85,6 +85,74 @@ Containers within a Pod share a network namespace and can communicate over
 `localhost`, but they also share a port namespace. Unrelated applications are
 generally better deployed in separate Pods.
 
+## Deployments and ReplicaSets
+
+A Deployment is a controller-managed workload resource for replicated
+applications. It declares the desired replica count and a Pod template, and it
+manages one or more ReplicaSets.
+
+```text
+Deployment
+    ↓
+ReplicaSet
+    ↓
+Pod
+    ↓
+Container
+```
+
+| Layer | Responsibility |
+|---|---|
+| Deployment | Desired replicas, Pod template, update strategy and revision history. |
+| ReplicaSet | Maintains the requested number of matching Pods. |
+| Pod | Smallest deployable unit; hosts the container. |
+| Container | Runs the application process. |
+
+The Deployment does not create Pods directly. It creates a ReplicaSet, and the
+ReplicaSet creates the Pods. This extra layer enables controlled rolling updates:
+a new ReplicaSet can be created while the old one is scaled down.
+
+### Selectors and Pod templates
+
+A Deployment uses `spec.selector.matchLabels` to identify the Pods it manages. The
+labels in `spec.template.metadata.labels` are applied to the Pods created from the
+template.
+
+The selector and the template labels must match. If they do not, the controller
+cannot associate the created Pods with the Deployment, and the API may reject the
+manifest. In current API versions the Deployment selector is immutable after
+creation.
+
+| Field | Applies to |
+|---|---|
+| `metadata.name` | The Deployment object. |
+| `spec.replicas` | The Deployment's desired replica count. |
+| `spec.selector` | The Deployment's Pod selection rule. |
+| `spec.template.metadata.labels` | Pods created from the template. |
+| `spec.template.spec` | Pod and container configuration. |
+
+### Scaling, rolling updates and rollbacks
+
+- Changing `spec.replicas` scales the number of Pods.
+- A rolling update gradually replaces Pods from an old ReplicaSet with Pods from a
+  new ReplicaSet, reducing downtime.
+- A rollback returns the Deployment to a previous revision.
+- These are capabilities of the Deployment controller. They should not be claimed
+  as tested unless the operations were actually performed.
+
+### Self-healing
+
+A ReplicaSet can replace a Pod that is deleted or fails, provided the cluster has
+capacity, the image can be pulled and the configuration is valid. A standalone Pod
+is not automatically recreated by a controller.
+
+### Image tag risks
+
+The `latest` tag is mutable and does not guarantee the newest release. A
+redeployment may pull a different image, different nodes may run different
+versions and rollbacks may not restore the exact previous image. Production
+deployments usually use immutable version tags or image digests.
+
 ## Manifests and YAML
 
 Kubernetes resources are commonly described in YAML manifests.
@@ -217,5 +285,6 @@ while Kubernetes orchestrates workloads.
 ## Related Assignments
 
 - [Kubernetes Day 01 — Declarative Pod Creation](../kubernetes/day-01/README.md)
+- [Kubernetes Day 02 — Create an Nginx Deployment](../kubernetes/day-02/README.md)
 - [AWS Day 06 — EC2 Instance Provisioning](../aws/day-06/README.md)
 - [Terraform Day 07 — EC2 Provisioning with an RSA Key Pair](../terraform/day-07/README.md)

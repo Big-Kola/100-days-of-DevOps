@@ -10,7 +10,8 @@ An IPv4 address is 32 bits long, divided into four octets of eight bits each. Ea
 octet is written in decimal and ranges from 0 to 255.
 
 ```text
-10.0.0.0
+Decimal: 192.0.2.25   (TEST-NET-1 documentation address)
+Binary:  11000000.00000000.00000010.00011001
 ```
 
 The total number of addresses in a network is:
@@ -86,6 +87,44 @@ The standard private IPv4 ranges are:
 AWS reserves five IPv4 addresses within each standard subnet. Address counts are
 therefore total capacity, not the number of usable EC2 addresses.
 
+### Public IPv4, exhaustion and NAT
+
+The theoretical IPv4 address space is:
+
+```text
+2^32 = 4,294,967,296 addresses
+```
+
+That is approximately 4.29 billion addresses. The space is insufficient for the
+number of internet-connected devices, so public IPv4 addresses are scarce and
+allocations are now supplemented by transfers and recycling. IPv6 was developed as
+the long-term replacement.
+
+Public IPv4 addresses are globally routable, subject to routing and policy. Private
+addresses are used inside networks and are translated to public addresses when
+traffic leaves through a NAT device or gateway.
+
+| Technology | Translation |
+|---|---|
+| NAT | Translates IP addresses, often one-to-one. |
+| PAT | Translates addresses and source ports, allowing many clients to share one public address. |
+
+NAT and PAT delay address exhaustion but do not provide the address space of IPv6.
+
+### Elastic IP addresses
+
+An Elastic IP is a static public IPv4 address allocated to an AWS account. It is
+separate from the automatically assigned public IPv4 address of an EC2 instance,
+which can change after a stop and start. An Elastic IP can be associated,
+disassociated, reassociated and released.
+
+An Elastic IP provides addressing, not connectivity. Internet access still requires
+an attached internet gateway, a route to it, security group and network ACL rules,
+an operating system firewall and an application listening on the expected port.
+
+A fixed public address is not a high-availability design. Resilient applications
+use multiple instances, health checks, load balancing and data replication.
+
 ## IPv6 Addressing and Dual-Stack Networks
 
 IPv6 addresses are 128 bits long and are written as eight hexadecimal groups
@@ -123,6 +162,40 @@ A dual-stack network supports IPv4 and IPv6 concurrently. In AWS, an
 A dual-stack VPC does not automatically configure instances for IPv6. IPv6
 subnets, interface addressing, routes, security group rules and network ACL rules
 are also required.
+
+The theoretical IPv6 address space is:
+
+```text
+2^128 ≈ 340 undecillion addresses
+```
+
+That is approximately 340,282,366,920,938,463,463,374,607,431,768,211,456
+addresses.
+
+| IPv6 address type | Purpose |
+|---|---|
+| Global unicast | Globally routable addresses, similar in role to public IPv4. |
+| Unique local | Private-use addresses, conceptually similar to private IPv4. |
+| Link-local | Valid only on a single link; used for neighbour discovery. |
+| Multicast | Delivered to a group of interested receivers. |
+| Anycast | Delivered to one of several nodes sharing an address. |
+
+IPv4 supports broadcast, where a packet is delivered to every host on a subnet.
+IPv6 does not use broadcast in the same way; it uses multicast to deliver traffic
+to interested receivers, including solicited-node multicast for neighbour
+discovery.
+
+### Protocol versions
+
+IPv4 and IPv6 are named after the version field in the IP header, not the number of
+address segments. IPv4 is version 4 and IPv6 is version 6.
+
+IPv5 was not a successor to IPv4. It was associated with the experimental Internet
+Stream Protocol (ST), which was intended for streaming and real-time traffic but
+was not adopted as a general replacement for IPv4. This is why the next widely
+deployed version after IPv4 was numbered 6.
+
+Related assignment: [AWS Day 10 — Elastic IP Allocation and Association](../aws/day-10/README.md).
 
 ## Ports and Protocols
 
@@ -278,3 +351,4 @@ hardware dedicated to the account and generally costs more.
 - [Terraform Day 06 — Dual-Stack VPC with Amazon-Provided IPv6](../terraform/day-06/README.md)
 - [AWS Day 05 — Create an EBS Volume](../aws/day-05/README.md)
 - [AWS Day 06 — EC2 Instance Provisioning](../aws/day-06/README.md)
+- [AWS Day 10 — Elastic IP Allocation and Association](../aws/day-10/README.md)

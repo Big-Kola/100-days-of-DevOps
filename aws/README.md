@@ -12,6 +12,7 @@ the AWS CLI or Terraform where applicable.
 | [07](day-07/README.md) | EC2 Instance Right-Sizing | EC2, vertical scaling, CPU credits, FinOps | Verified |
 | [08](day-08/README.md) | Enable EC2 Stop Protection | EC2 guardrails, lifecycle protection, defence in depth | Verified |
 | [09](day-09/README.md) | Enable EC2 Termination Protection | EC2 guardrails, `DisableApiTermination`, EBS lifecycle | Verified |
+| [10](day-10/README.md) | Elastic IP Allocation and Association | Elastic IP, static public IPv4, ENI, routing, IPv4 and IPv6 | Implemented |
 
 ## Scope
 
@@ -25,6 +26,9 @@ Typical topics in this track include:
 - CloudWatch monitoring and basic cost awareness.
 - EC2 stop and termination protection, lifecycle safeguards and EBS lifecycle.
 - Amazon Machine Images, snapshots and disaster recovery fundamentals.
+- Elastic IP allocation, association and static public IPv4 addressing.
+- EC2 networking, internet gateways, route tables and address translation.
+- IPv4 and IPv6 addressing fundamentals and dual-stack networking.
 
 ## Notes
 

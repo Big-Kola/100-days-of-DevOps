@@ -20,6 +20,7 @@ orchestration using Kubernetes:
 | Day | Assignment | Main concepts | Status |
 |---|---|---|---|
 | [01](day-01/README.md) | Declarative Pod Creation | Pods, YAML manifests, labels, `kubectl apply`, readiness | Verified |
+| [02](day-02/README.md) | Create an Nginx Deployment | Deployments, ReplicaSets, Pod templates, selectors, readiness | Verified |
 
 Status meanings:
 
@@ -33,22 +34,27 @@ Status meanings:
 - Clusters, nodes and the control plane.
 - The API server, scheduler, controller manager, kubelet and container runtime.
 - Pods as the smallest deployable unit.
+- Deployments, ReplicaSets and controller-managed workloads.
+- Pod templates and immutable Deployment selectors.
 - Containers, images, tags and registries.
 - Declarative YAML manifests.
 - API groups, kinds, metadata and specifications.
 - Labels and label selectors.
 - Pod phases, container readiness and restart counts.
 - Desired state and asynchronous reconciliation.
+- Rolling updates, rollbacks and horizontal scaling concepts.
 - Basic Kubernetes networking concepts.
 
 ## Practical Skills Developed
 
 - Verifying cluster connectivity with `kubectl version`.
 - Writing a valid Pod manifest.
+- Writing a valid Deployment manifest with a Pod template and selector.
 - Applying a manifest with `kubectl apply -f`.
-- Inspecting Pod status with `kubectl get pod`.
+- Inspecting Pod and Deployment status with `kubectl get`.
 - Reading the `NAME`, `READY`, `STATUS`, `RESTARTS` and `AGE` columns.
 - Distinguishing object creation from workload readiness.
+- Understanding the Deployment, ReplicaSet and Pod hierarchy.
 - Understanding YAML mappings and sequences.
 
 ## Progress Tracking
@@ -56,13 +62,12 @@ Status meanings:
 | Day | Date | Assignment | Status |
 |---|---|---|---|
 | 01 | 2 December 2026 | [Declarative Pod Creation](day-01/README.md) | Verified |
+| 02 | 4 December 2026 | [Create an Nginx Deployment](day-02/README.md) | Verified |
 
 ## Planned Learning Topics
 
 The following topics are planned and are not yet completed:
 
-- Deployments.
-- ReplicaSets.
 - Services.
 - Namespaces.
 - ConfigMaps.
@@ -79,6 +84,8 @@ The following topics are planned and are not yet completed:
 
 - [Kubernetes Fundamentals](../resources/kubernetes-fundamentals.md)
 - [Kubernetes Pods](https://kubernetes.io/docs/concepts/workloads/pods/)
+- [Kubernetes Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [Kubernetes ReplicaSets](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)
 - [Kubernetes Architecture](https://kubernetes.io/docs/concepts/architecture/)
 - [Container Images](https://kubernetes.io/docs/concepts/containers/images/)
 - [Labels and Selectors](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)

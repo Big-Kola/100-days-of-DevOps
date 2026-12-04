@@ -79,7 +79,8 @@ matching public key in `~/.ssh/authorized_keys`.
   of protection. Protect them with strict file permissions, secure storage and
   least-privilege destination accounts.
 
-Related assignment: [Day 07](../linux-devops/day-07/README.md).
+Related assignments: [Day 07](../linux-devops/day-07/README.md),
+[Day 10](../linux-devops/day-10/README.md).
 
 ## Linux Task Automation and Scheduling
 
@@ -112,7 +113,72 @@ Related assignment: [Day 07](../linux-devops/day-07/README.md).
 - Repeating identical manual work across many servers highlights the value of
   configuration management and orchestration tools such as Ansible.
 
-Related assignments: [Day 06](../linux-devops/day-06/README.md).
+Related assignments: [Day 06](../linux-devops/day-06/README.md),
+[Day 10](../linux-devops/day-10/README.md).
+
+## Backup Automation, Archives and Integrity
+
+Backups protect data against accidental deletion, corruption, failed changes and
+loss of a server. A backup is only useful if it can be restored, so creation and
+verification are both part of the process.
+
+| Concept | Meaning |
+|---|---|
+| Archive | Groups files and directory structure into one container. |
+| Compression | Encodes data to reduce size. |
+| Full backup | Captures the entire selected data set. |
+| Incremental backup | Captures changes since the previous backup. |
+| Differential backup | Captures changes since the last full backup. |
+| Local backup | Stored on the same host as the source. |
+| Remote backup | Stored on independent infrastructure. |
+
+ZIP supports archiving and compression. `zip -r` includes a directory and its
+contents recursively. Tar combined with gzip is another common Linux approach.
+
+A local backup helps with some file-level mistakes but does not survive loss of
+the host or its disk. A remote backup protects against more local failure modes,
+provided the remote copy is genuinely independent, monitored and tested.
+
+### SSH-based transfer
+
+- `scp` copies files between hosts over SSH. It is suitable for a single completed
+  archive.
+- `rsync` is better suited to large or repeated transfers because it can transfer
+  differences and resume interrupted work.
+- `cp` and `mv` operate on the local filesystem and do not cross hosts by
+  themselves.
+- `ssh -o BatchMode=yes` disables interactive prompts and is useful for testing
+  unattended authentication.
+- Passwordless SSH still authenticates with a key; it is not unauthenticated
+  access.
+- The client must trust the remote host key in advance for unattended execution.
+  Disabling host-key verification weakens protection against man-in-the-middle
+  attacks.
+
+### Integrity verification
+
+`sha256sum` computes a SHA-256 digest. Matching digests on the source and
+destination provide strong evidence that the copies are byte-for-byte identical.
+A matching file size is weaker evidence because different files can have the same
+length. A checksum proves the copy matches the source, not that the archive can be
+restored or that it contains the expected data.
+
+### Production backup design
+
+- Use least-privilege permissions and dedicated backup service accounts.
+- Protect private keys and manage host-key trust.
+- Use timestamped backups and a defined retention policy.
+- Log results and alert on failure.
+- Schedule execution with cron or a systemd timer.
+- Encrypt backups at rest.
+- Test restores periodically.
+- Write to a temporary file and rename atomically where possible.
+- Store a copy off-site or in a separate failure domain.
+- Create a fresh archive rather than updating an existing ZIP in place, because
+  `zip -r` can retain stale entries for deleted source files.
+
+Related assignments: [Day 10](../linux-devops/day-10/README.md),
+[Day 07](../linux-devops/day-07/README.md).
 
 ## Linux Infrastructure Security
 

@@ -49,6 +49,7 @@ tables indicate that no assignments have been documented yet.
 | [07](linux-devops/day-07/README.md) | Passwordless SSH Authentication from a Jump Host | SSH keys, ED25519, public key authentication | Implemented |
 | [08](linux-devops/day-08/README.md) | System-Wide Ansible Installation | Ansible, pip3, version pinning, PATH, symbolic links | Verified |
 | [09](linux-devops/day-09/README.md) | MariaDB Service Troubleshooting and Recovery | systemd diagnostics, ownership, sockets, SQL verification | Verified |
+| [10](linux-devops/day-10/README.md) | Automated Website Backup and Remote Storage | Bash automation, ZIP archives, ED25519 SSH, SCP, SHA-256 integrity | Verified |
 
 ### AWS
 
@@ -59,6 +60,7 @@ tables indicate that no assignments have been documented yet.
 | [07](aws/day-07/README.md) | EC2 Instance Right-Sizing | EC2, vertical scaling, CPU credits, FinOps | Verified |
 | [08](aws/day-08/README.md) | Enable EC2 Stop Protection | EC2 guardrails, lifecycle protection, defence in depth | Verified |
 | [09](aws/day-09/README.md) | Enable EC2 Termination Protection | EC2 guardrails, `DisableApiTermination`, EBS lifecycle | Verified |
+| [10](aws/day-10/README.md) | Elastic IP Allocation and Association | Elastic IP, static public IPv4, ENI, routing, IPv4 and IPv6 | Implemented |
 
 ### Terraform
 
@@ -75,6 +77,7 @@ tables indicate that no assignments have been documented yet.
 | Day | Assignment | Main concepts | Status |
 |---|---|---|---|
 | [01](kubernetes/day-01/README.md) | Declarative Pod Creation | Pods, YAML manifests, labels, `kubectl apply`, readiness | Verified |
+| [02](kubernetes/day-02/README.md) | Create an Nginx Deployment | Deployments, ReplicaSets, Pod templates, selectors, readiness | Verified |
 
 ### AI and Python Automation
 
@@ -117,6 +120,11 @@ Tools and concepts covered so far include:
 - AWS CLI verification and JMESPath query filtering.
 - Kubernetes Pods, declarative YAML manifests, labels and `kubectl`.
 - Container images, registries, tags and readiness verification.
+- Bash backup automation, ZIP archives, SCP and SHA-256 integrity verification.
+- ED25519 SSH keys and non-interactive authentication for scheduled jobs.
+- Elastic IP allocation and association, static public IPv4 and EC2 networking.
+- IPv4 and IPv6 addressing, NAT, dual-stack networking and public address billing.
+- Kubernetes Deployments, ReplicaSets, Pod templates, selectors and replica management.
 
 Python, AI services and MLOps tooling are added as those tracks progress.
 
@@ -126,19 +134,65 @@ Today's assignments demonstrate three complementary operational capabilities:
 
 | Learning track | Engineering responsibility |
 |---|---|
-| Linux | Diagnose and restore an unavailable database service. |
-| AWS | Prevent accidental infrastructure deletion. |
-| Terraform | Create reusable machine images from existing infrastructure. |
+| Linux | Automate website backup and secure remote storage. |
+| AWS | Provide stable public IPv4 addressing and troubleshoot an unavailable allocation. |
+| Kubernetes | Deploy a controller-managed Nginx workload declaratively. |
 
-1. Troubleshooting and recovery.
-2. Infrastructure protection.
-3. Repeatable provisioning.
+1. Data protection and operational automation.
+2. Network addressing and infrastructure troubleshooting.
+3. Declarative application lifecycle management.
 
-These capabilities support operational reliability, infrastructure resilience,
-preventive controls, disaster recovery, configuration management, Infrastructure
-as Code and defence in depth. The AWS and Terraform labs were separate training
-environments; they did not operate on the same EC2 instance, and the generated AMI
-does not contain the MariaDB environment from the Linux assignment.
+These capabilities support reliable infrastructure, operational automation,
+application availability and disaster recovery. The three labs were separate
+training environments and did not operate on the same systems. The Linux backup
+targeted lab application and storage servers, the AWS association targeted an EC2
+instance in `us-east-1`, and the Kubernetes deployment targeted an existing K3s
+cluster.
+
+## Daily Learning Summary — 4 December 2026
+
+Today's three tasks covered data protection, network addressing and workload
+orchestration.
+
+| Track | Task | Practical achievement |
+|---|---|---|
+| Linux | Automated website backup and remote storage | Created a non-interactive Bash backup, transferred the archive and matched local and remote SHA-256 checksums. |
+| AWS | Elastic IP allocation and association | Associated a replacement Elastic IP with the existing EC2 instance and preserved its private addressing. |
+| Kubernetes | Nginx Deployment | Applied a declarative Deployment manifest and verified one ready replica. |
+
+### Key takeaways
+
+- Automation is more reliable when one-time prerequisites are separated from the
+  recurring job.
+- A backup is not proven until its integrity and restore path are considered.
+- A static public address provides reachability, not availability.
+- Declarative workloads are managed through controllers that reconcile observed
+  state towards the desired state.
+- Troubleshooting should be driven by evidence rather than broad, risky changes.
+
+### Troubleshooting lessons
+
+- The earlier App Server 2 backup attempt was interrupted by an unresponsive lab
+  terminal. The environment was restarted and the completed work was performed on
+  App Server 3.
+- `InvalidAllocationID.NotFound` showed that the referenced Elastic IP allocation
+  was unavailable. The exact cause was not established; a replacement address was
+  associated and the original assessment result was not confirmed.
+- The Kubernetes Deployment reached `1/1` ready replicas. Object creation was
+  distinguished from workload readiness, and no scaling, rolling update or
+  self-healing test was performed.
+
+### Production considerations
+
+- Apply least-privilege permissions, dedicated backup accounts, protected SSH keys,
+  retention policies and tested restores.
+- Release unused Elastic IPs, review public exposure and use load balancing or DNS
+  failover for resilient endpoints.
+- Use immutable image tags, health probes, Services and resource limits for
+  Kubernetes workloads.
+
+Together these skills support reliable infrastructure, operational automation,
+application availability and disaster recovery.
 
 ## Repository Structure
 
